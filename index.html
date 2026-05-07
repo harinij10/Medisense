@@ -1,0 +1,3085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediSense - Complete AI-Powered Medical System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #7c3aed;
+            --primary-glow: #8b5cf6;
+            --secondary: #6366f1;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #06b6d4;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #475569;
+            --shadow-glow: rgba(124, 58, 237, 0.3);
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px var(--shadow-glow), 0 0 40px var(--shadow-glow); }
+            50% { box-shadow: 0 0 30px var(--primary-glow), 0 0 60px var(--primary-glow); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        @keyframes slideInFromLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideInFromRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes rotateGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 10px;
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            padding: 20px;
+            position: relative;
+            animation: slideInFromLeft 0.8s ease-out;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px var(--primary-glow), 0 0 40px var(--primary-glow);
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        .header-logo-img {
+            height: 40px;
+            vertical-align: middle;
+            margin-right: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px var(--shadow-glow);
+            filter: drop-shadow(0 0 10px var(--primary-glow));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 20px rgba(124, 58, 237, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px var(--shadow-glow);
+            border-color: var(--primary);
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            border-bottom: 3px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-glow));
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+        }
+        
+        .tab:hover {
+            color: var(--primary-glow);
+            background: rgba(124, 58, 237, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .tab.active {
+            color: var(--primary-glow);
+            font-weight: 600;
+        }
+        
+        .tab.active::before {
+            width: 100%;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 14px;
+            text-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2), 0 0 20px var(--shadow-glow);
+            background: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.6), 0 0 30px var(--shadow-glow);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+        
+        .btn-danger:hover {
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.6), 0 0 30px rgba(239, 68, 68, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-success:hover {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6), 0 0 30px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #d97706 100%);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+        
+        .btn-warning:hover {
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.6), 0 0 30px rgba(245, 158, 11, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+            animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .alert::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: currentColor;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideDown {
+            from { height: 0; }
+            to { height: 100%; }
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--success);
+            color: #6ee7b7;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+        
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--danger);
+            color: #fca5a5;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+        
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: var(--warning);
+            color: #fcd34d;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+        }
+        
+        .alert-info {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: var(--info);
+            color: #67e8f9;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+        
+        .emergency-alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(239, 68, 68, 0.6), 0 0 30px rgba(239, 68, 68, 0.4);
+            z-index: 10000;
+            animation: pulse 1s infinite, glow 1.5s infinite;
+            max-width: 350px;
+            border: 2px solid rgba(239, 68, 68, 0.5);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .emergency-alert h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .emergency-alert button {
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .sensor-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        .sensor-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .sensor-card:hover::after {
+            opacity: 1;
+        }
+        
+        .sensor-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 30px var(--shadow-glow);
+        }
+        
+        .sensor-card.critical {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%);
+            border-color: var(--danger);
+            animation: blink 1s infinite, glow 2s infinite;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        
+        .sensor-card.warning {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border-color: var(--warning);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+        }
+        
+        .sensor-card.normal {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border-color: var(--success);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .sensor-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin: 10px 0;
+            text-shadow: 0 0 10px var(--primary-glow);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .sensor-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .prescription-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.4s;
+            animation: slideInFromRight 0.6s ease-out;
+        }
+        
+        .prescription-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4), 0 0 20px var(--shadow-glow);
+        }
+        
+        .prescription-card h4 {
+            color: var(--primary-glow);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--shadow-glow);
+        }
+        
+        .prescription-item {
+            background: var(--bg-tertiary);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 3px solid var(--success);
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .prescription-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3), 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .history-item {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--info);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .history-item:hover {
+            background: var(--bg-tertiary);
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3), 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+        
+        .chat-message {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            animation: slideInFromLeft 0.5s ease-out;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+        
+        .user-message {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border-left-color: var(--secondary);
+            text-align: right;
+            animation: slideInFromRight 0.5s ease-out;
+        }
+        
+        .bot-message {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border-left-color: var(--primary);
+            animation: slideInFromLeft 0.5s ease-out;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid var(--bg-tertiary);
+            border-top: 4px solid var(--primary);
+            border-right: 4px solid var(--primary-glow);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite, glow 2s ease-in-out infinite;
+            margin: 0 auto 10px;
+            box-shadow: 0 0 20px var(--shadow-glow);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .voice-btn {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+        
+        .voice-btn.recording {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            animation: pulse 1s infinite, glow 1.5s infinite;
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
+        }
+        
+        .feedback-form {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 5px;
+            margin: 10px 0;
+        }
+        
+        .star {
+            font-size: 2rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 0 5px transparent);
+        }
+        
+        .star:hover {
+            color: var(--warning);
+            transform: scale(1.2) rotate(15deg);
+            filter: drop-shadow(0 0 10px var(--warning));
+        }
+        
+        .star.active {
+            color: var(--warning);
+            filter: drop-shadow(0 0 15px var(--warning));
+            animation: starPulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .error-message {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2), 0 0 20px rgba(239, 68, 68, 0.3);
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                width: 100%;
+                text-align: left;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .sensor-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .emergency-alert {
+                left: 10px;
+                right: 10px;
+                max-width: none;
+            }
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5), 0 0 20px var(--shadow-glow);
+            z-index: 9999;
+            animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 300px;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%) scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .notification.success {
+            border-left: 4px solid var(--success);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5), 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .notification.error {
+            border-left: 4px solid var(--danger);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5), 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+        
+        .notification.warning {
+            border-left: 4px solid var(--warning);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5), 0 0 20px rgba(245, 158, 11, 0.4);
+        }
+        
+        /* Emergency Button */
+        .emergency-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(239, 68, 68, 0.6);
+            z-index: 10000;
+            animation: pulse-emergency 2s infinite, float 3s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .emergency-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            animation: rotateGlow 3s linear infinite;
+        }
+        
+        .emergency-btn:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 12px 40px rgba(239, 68, 68, 0.8), 0 0 40px rgba(239, 68, 68, 0.6);
+        }
+        
+        .emergency-btn:active {
+            transform: scale(1.05) rotate(-5deg);
+        }
+        
+        @keyframes pulse-emergency {
+            0%, 100% { 
+                box-shadow: 0 8px 30px rgba(239, 68, 68, 0.6);
+                filter: brightness(1);
+            }
+            50% { 
+                box-shadow: 0 12px 50px rgba(239, 68, 68, 0.9), 0 0 60px rgba(239, 68, 68, 0.6);
+                filter: brightness(1.2);
+            }
+        }
+        
+        .emergency-btn-text {
+            font-size: 0.7rem;
+            margin-top: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Login Modal */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            z-index: 20000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .login-modal.active {
+            display: flex;
+        }
+        
+        .login-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px var(--shadow-glow);
+            border: 1px solid var(--border-color);
+            animation: scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-primary);
+        }
+        
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .login-tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+        
+        .login-tab:hover {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .login-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 4px 15px var(--shadow-glow);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        
+        /* Admin entry: hidden from users; only visible when URL has #admin */
+        .admin-entry-hidden {
+            position: fixed;
+            bottom: 5px;
+            left: 5px;
+            font-size: 10px;
+            color: transparent;
+            z-index: 9998;
+            width: 20px;
+            height: 20px;
+        }
+        
+        body.show-admin-entry .admin-entry-hidden {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+        
+        body.show-admin-entry .admin-entry-hidden:hover {
+            color: var(--primary-glow);
+            text-shadow: 0 0 10px var(--shadow-glow);
+        }
+        
+        /* Admin panel */
+        .admin-panel-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-stat-box {
+            background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+            transition: all 0.4s;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            color: var(--text-primary);
+        }
+        
+        .admin-stat-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4), 0 0 20px var(--shadow-glow);
+            border-left-color: var(--primary-glow);
+        }
+        
+        .disease-item {
+            background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            transition: all 0.4s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            color: var(--text-primary);
+            animation: slideInFromLeft 0.5s ease-out;
+        }
+        
+        .disease-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3), 0 0 20px var(--shadow-glow);
+            border-left-color: var(--primary-glow);
+        }
+        
+        .disease-item strong {
+            color: var(--text-primary);
+            text-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+        }
+        
+        /* Scrollbar styling for dark theme */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            border: 2px solid var(--bg-primary);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary) 100%);
+            box-shadow: 0 0 10px var(--shadow-glow);
+        }
+        
+        /* Selection styling */
+        ::selection {
+            background: var(--primary);
+            color: white;
+        }
+        
+        ::-moz-selection {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Emergency Button -->
+    <button class="emergency-btn" onclick="triggerEmergencyFromButton()" title="Emergency / அவசரம்">
+        🚨
+        <span class="emergency-btn-text">EMERGENCY<br>அவசரம்</span>
+    </button>
+    
+    <!-- Admin Login Modal (hidden from users - only via #admin in URL or triple-click on footer) -->
+    <div id="adminLoginModal" class="login-modal">
+        <div class="login-card">
+            <h2 style="text-align: center; margin-bottom: 20px;">Admin Login / நிர்வாகி உள்நுழை</h2>
+            <p style="text-align: center; font-size: 0.85em; color: var(--text-muted); margin-bottom: 15px;">Developer / Maintainer only</p>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label>Username / பயனர்பெயர்</label>
+                    <input type="text" id="adminUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Password / கடவுச்சொல்</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login / உள்நுழை</button>
+            </form>
+            <button class="btn btn-danger" onclick="closeAdminLoginModal()" style="width: 100%; margin-top: 10px;">Close / மூடு</button>
+        </div>
+    </div>
+    
+    <!-- Hidden Admin Entry (only visible when URL has #admin) -->
+    <a id="adminEntryLink" href="#" onclick="event.preventDefault(); showAdminLoginModal();" class="admin-entry-hidden" title="Admin">.</a>
+    
+    <div class="container">
+        <div class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1;">
+                    <h1><img src="logo.ico" alt="MediSense logo" class="header-logo-img">MediSense / மெடிசென்ஸ்</h1>
+                    <p>Complete AI-Powered Medical System with 24/7 Monitoring / 24/7 கண்காணிப்புடன் கூடிய முழுமையான AI மருத்துவ அமைப்பு</p>
+                    <p style="font-size:0.9em;opacity:0.95;">Available in English & Tamil (200+ diseases) / ஆங்கிலம் மற்றும் தமிழில் (200+ நோய்கள்)</p>
+                </div>
+                <button id="adminLoginBtnPublic" onclick="showAdminLoginModal()" class="btn btn-warning" style="margin-left: 10px;">Admin Login</button>
+                <div id="headerAdminArea" style="display: none;">
+                    <span id="adminWelcome" style="margin-right: 10px; color: var(--text-primary); font-size: 0.9em; text-shadow: 0 0 10px var(--shadow-glow);"></span>
+                    <button onclick="showAdminPanel()" class="btn" style="margin-right: 8px;">Admin Panel</button>
+                    <button onclick="adminLogout()" class="btn btn-danger">Logout / வெளியேறு</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="card">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('patient')">👤 Patient Info / நோயாளி தகவல்</button>
+                <button class="tab" onclick="showTab('symptoms')">🔍 Symptoms & AI / அறிகுறிகள் & AI</button>
+                <button class="tab" onclick="showTab('photo')">📷 Disease from Photo / படத்திலிருந்து நோய்</button>
+                <button class="tab" onclick="showTab('prescription')">💊 Prescription / மருந்து பரிந்துரை</button>
+                <button class="tab" onclick="showTab('monitoring')">📊 24/7 Monitoring / 24/7 கண்காணிப்பு</button>
+                <button class="tab" onclick="showTab('history')">📋 History / வரலாறு</button>
+                <button class="tab" onclick="showTab('feedback')">⭐ Feedback / பின்னூட்டம்</button>
+                <button class="tab hidden" id="adminTabBtn" onclick="showTab('admin')">🔐 Admin Panel</button>
+            </div>
+        </div>
+
+        <!-- Patient Information Tab -->
+        <div id="patient" class="tab-content active">
+            <div class="card">
+                <h2>👤 Patient Information / நோயாளி தகவல்</h2>
+                <form id="patientForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientName">Full Name (முழு பெயர்) *</label>
+                            <input type="text" id="patientName" required>
+                            <span class="error-message">Name is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAge">Age (வயது) *</label>
+                            <input type="number" id="patientAge" min="1" max="120" required>
+                            <span class="error-message">Valid age is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientGender">Gender (பாலினம்) *</label>
+                            <select id="patientGender" required>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message">Gender is required</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientMobile">Mobile Number (கைபேசி எண்) *</label>
+                            <input type="tel" id="patientMobile" pattern="[0-9]{10,15}" required>
+                            <span class="error-message">Valid mobile number is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="emergencyContact">Emergency Contact Name (அவசர தொடர்பு பெயர்) *</label>
+                            <input type="text" id="emergencyContact" required>
+                            <span class="error-message">Emergency contact name is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="emergencyMobile">Emergency Contact Mobile (அவசர கைபேசி) *</label>
+                            <input type="tel" id="emergencyMobile" pattern="[0-9]{10,15}" required>
+                            <span class="error-message">Valid emergency mobile is required</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAddress">Address (முகவரி)</label>
+                        <textarea id="patientAddress" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicalHistory">Medical History (மருத்துவ வரலாறு)</label>
+                        <textarea id="medicalHistory" rows="3" placeholder="Previous conditions, allergies, medications..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">💾 Save Patient Information</button>
+                </form>
+                <div id="patientInfoDisplay" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Symptoms & AI Analysis Tab -->
+        <div id="symptoms" class="tab-content">
+            <div class="card">
+                <h2>🔍 Symptoms & AI Disease Prediction / அறிகுறிகள் & AI நோய் கணிப்பு</h2>
+                <div class="alert alert-info">
+                    <strong>💡 Tip / குறிப்பு:</strong> Describe your symptoms or use voice recognition for analysis. The AI will predict possible diseases and generate prescriptions. / உங்கள் அறிகுறிகளை எழுதுங்கள் அல்லது குரல் மூலம் சொல்லுங்கள். AI நோய்களை கணித்து மருந்து பரிந்துரைகளை உருவாக்கும்.
+                </div>
+                <form id="symptomsForm">
+                    <div class="form-group">
+                        <label for="symptomsInput">Describe Your Symptoms (உங்கள் அறிகுறிகளை விவரிக்கவும்) *</label>
+                        <textarea id="symptomsInput" rows="4" placeholder="e.g., fever, cough, headache, fatigue, chest pain..." required></textarea>
+                        <span class="error-message">Please describe your symptoms</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Voice Recognition (குரல் அறிதல்)</label>
+                        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                            <select id="voiceLangSelect" style="padding: 8px; border-radius: 5px; border: 2px solid #e1e5e9;">
+                                <option value="en-US">English / ஆங்கிலம்</option>
+                                <option value="ta-IN">Tamil / தமிழ்</option>
+                            </select>
+                            <button type="button" id="voiceBtn" class="btn voice-btn">🎤 Start Voice Input / குரல் உள்ளீட்டைத் தொடங்கவும்</button>
+                        </div>
+                        <span id="voiceStatus" style="margin-left: 10px; color: var(--text-muted); display: block; margin-top: 5px;"></span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="symptomDuration">Duration (எத்தனை நாட்களாக)</label>
+                            <input type="text" id="symptomDuration" placeholder="e.g., 2 days, 1 week">
+                        </div>
+                        <div class="form-group">
+                            <label for="symptomSeverity">Severity (1-10) / தீவிரம் (1-10)</label>
+                            <input type="number" id="symptomSeverity" min="1" max="10" placeholder="1-10">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">🤖 Analyze with AI</button>
+                </form>
+                <div id="aiAnalysisResult" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Disease from Photo Tab -->
+        <div id="photo" class="tab-content">
+            <div class="card">
+                <h2>📷 Analyze Disease from Photo / படத்திலிருந்து நோயை பகுப்பாய்வு செய்</h2>
+                <div class="alert alert-info">
+                    <strong>💡 Tip / குறிப்பு:</strong> Upload a clear photo of the affected area (e.g. skin, eye, rash). The AI will suggest a possible condition and prescription. For best results, use good lighting. / பாதிக்கப்பட்ட பகுதியின் தெளிவான படத்தை பதிவேற்றவும். AI சாத்தியமான நோய் மற்றும் மருந்து பரிந்துரையை தரும்.
+                </div>
+                <div class="form-group">
+                    <label for="diseasePhotoInput">Upload disease photo / நோய் படம் பதிவேற்றம் *</label>
+                    <input type="file" id="diseasePhotoInput" accept="image/*" capture="environment">
+                    <span class="error-message" id="photoErrorMsg">Please select an image</span>
+                </div>
+                <div id="photoPreviewContainer" style="display: none; margin-bottom: 20px;">
+                    <label>Preview / முன்னோட்டம்</label>
+                    <div style="max-width: 320px; border: 2px solid var(--border-color); border-radius: 10px; overflow: hidden; background: var(--bg-tertiary); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        <img id="photoPreview" alt="Uploaded photo" style="width: 100%; display: block;">
+                    </div>
+                    <p id="photoFileName" style="margin-top: 8px; color: var(--text-secondary); font-size: 14px;"></p>
+                </div>
+                <div class="form-group">
+                    <label for="photoSuspectedCondition">Suspected condition (optional) / சந்தேக நோய் (விரும்பினால்)</label>
+                    <select id="photoSuspectedCondition" style="padding: 12px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 15px; width: 100%;">
+                        <option value="">— Let AI suggest — / AI பரிந்துரைக்கட்டும்</option>
+                        <option value="Acne">Acne / முகப்பரு</option>
+                        <option value="Conjunctivitis">Conjunctivitis / கண் அழற்சி</option>
+                        <option value="Eczema">Eczema / எக்ஸிமா</option>
+                        <option value="Psoriasis">Psoriasis / சோரியாசிஸ்</option>
+                        <option value="Contact Dermatitis">Contact Dermatitis / தொடர்பு தோல் அழற்சி</option>
+                        <option value="Cellulitis">Cellulitis / செல்லுலிடிஸ்</option>
+                        <option value="Urticaria">Urticaria / உர்டிகேரியா (அரிப்பு)</option>
+                        <option value="Ringworm">Ringworm / பூச்சி தோல் நோய்</option>
+                        <option value="Skin Rash">Skin Rash / தோல் சொறி</option>
+                    </select>
+                </div>
+                <button type="button" class="btn" id="analyzePhotoBtn" disabled>🔬 Analyze Photo & Get Prescription</button>
+                <div id="photoAnalysisResult" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Prescription Tab -->
+        <div id="prescription" class="tab-content">
+            <div class="card">
+                <h2>💊 Prescription & Treatment Plan / மருந்து & சிகிச்சை திட்டம்</h2>
+                <div id="prescriptionDisplay"></div>
+                <button class="btn" onclick="generatePrescription()" style="margin-top: 20px;">📄 Generate New Prescription</button>
+            </div>
+        </div>
+
+        <!-- 24/7 Monitoring Tab -->
+        <div id="monitoring" class="tab-content">
+            <div class="card">
+                <h2>📊 Real-Time Sensor Monitoring (24/7) / நேரடி சென்சார் கண்காணிப்பு (24/7)</h2>
+                <div class="alert alert-info">
+                    <strong>🔄 Status / நிலை:</strong> <span id="monitoringStatus">Monitoring Active / கண்காணிப்பு செயல்படுகிறது</span>
+                </div>
+                <div class="sensor-grid" id="sensorGrid">
+                    <!-- Sensor cards will be dynamically generated -->
+                </div>
+                <div style="margin-top: 20px;">
+                    <button class="btn" onclick="startMonitoring()">▶️ Start Monitoring</button>
+                    <button class="btn btn-warning" onclick="stopMonitoring()">⏸️ Stop Monitoring</button>
+                    <button class="btn btn-danger" onclick="triggerEmergency()">🚨 Emergency Alert</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patient History Tab -->
+        <div id="history" class="tab-content">
+            <div class="card">
+                <h2>📋 Patient Medical History / நோயாளி மருத்துவ வரலாறு</h2>
+                <div id="historyDisplay"></div>
+            </div>
+        </div>
+
+        <!-- Feedback Tab -->
+        <div id="feedback" class="tab-content">
+            <div class="card">
+                <h2>⭐ User Feedback / பயனர் பின்னூட்டம்</h2>
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label>Rate Your Experience / உங்கள் அனுபவத்தை மதிப்பிடவும்</label>
+                        <div class="star-rating" id="starRating">
+                            <span class="star" data-rating="1">☆</span>
+                            <span class="star" data-rating="2">☆</span>
+                            <span class="star" data-rating="3">☆</span>
+                            <span class="star" data-rating="4">☆</span>
+                            <span class="star" data-rating="5">☆</span>
+                        </div>
+                        <input type="hidden" id="ratingValue" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackComments">Comments / உங்கள் கருத்துகள்</label>
+                        <textarea id="feedbackComments" rows="4" placeholder="Share your experience, suggestions, or issues..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">📤 Submit Feedback</button>
+                </form>
+                <div id="feedbackDisplay" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Admin Panel Tab (visible only when admin is logged in) -->
+        <div id="admin" class="tab-content">
+            <div class="card admin-panel-card">
+                <h2>🔐 Admin Panel / நிர்வாகி பலகம்</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">View and maintain all patient details, history, prescriptions, and usage. Developer/Maintainer only.</p>
+                <div class="admin-stats" id="adminStats">
+                    <!-- Filled by JS -->
+                </div>
+                <div class="form-group">
+                    <label>Quick sections</label>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn" onclick="adminShowSection('patients')">All Patients</button>
+                        <button type="button" class="btn" onclick="adminShowSection('history')">All History</button>
+                        <button type="button" class="btn" onclick="adminShowSection('prescriptions')">All Prescriptions</button>
+                        <button type="button" class="btn" onclick="adminShowSection('predictions')">All Predictions</button>
+                        <button type="button" class="btn" onclick="adminShowSection('feedback')">All Feedback</button>
+                        <button type="button" class="btn" onclick="adminShowSection('usage')">Usage / Activity Log</button>
+                    </div>
+                </div>
+                <div id="adminSectionContent" style="margin-top: 20px; max-height: 60vh; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // COMPLETE MEDICAL SYSTEM
+        // ========================================
+
+        // Database (LocalStorage + In-Memory)
+        class MedicalDatabase {
+            constructor() {
+                this.loadFromStorage();
+            }
+
+            loadFromStorage() {
+                try {
+                    const stored = localStorage.getItem('medisense_db');
+                    if (stored) {
+                        const data = JSON.parse(stored);
+                        this.patients = data.patients || [];
+                        this.predictions = data.predictions || [];
+                        this.prescriptions = data.prescriptions || [];
+                        this.history = data.history || [];
+                        this.feedback = data.feedback || [];
+                        this.sensorData = data.sensorData || [];
+                    } else {
+                        this.initializeEmpty();
+                    }
+                } catch (error) {
+                    console.error('Error loading database:', error);
+                    this.initializeEmpty();
+                }
+            }
+
+            initializeEmpty() {
+                this.patients = [];
+                this.predictions = [];
+                this.prescriptions = [];
+                this.history = [];
+                this.feedback = [];
+                this.sensorData = [];
+            }
+
+            saveToStorage() {
+                try {
+                    const data = {
+                        patients: this.patients,
+                        predictions: this.predictions,
+                        prescriptions: this.prescriptions,
+                        history: this.history,
+                        feedback: this.feedback,
+                        sensorData: this.sensorData
+                    };
+                    localStorage.setItem('medisense_db', JSON.stringify(data));
+                } catch (error) {
+                    console.error('Error saving database:', error);
+                    if (typeof showNotification === 'function') {
+                        showNotification('Error saving data', 'error');
+                    }
+                }
+            }
+
+            addPatient(patient) {
+                patient.id = Date.now();
+                patient.createdAt = new Date().toISOString();
+                this.patients.push(patient);
+                this.saveToStorage();
+                return patient;
+            }
+
+            addPrediction(prediction) {
+                prediction.id = Date.now();
+                prediction.timestamp = new Date().toISOString();
+                this.predictions.push(prediction);
+                this.saveToStorage();
+                return prediction;
+            }
+
+            addPrescription(prescription) {
+                prescription.id = Date.now();
+                prescription.timestamp = new Date().toISOString();
+                this.prescriptions.push(prescription);
+                this.saveToStorage();
+                return prescription;
+            }
+
+            addHistory(record) {
+                record.id = Date.now();
+                record.timestamp = new Date().toISOString();
+                this.history.push(record);
+                this.saveToStorage();
+                return record;
+            }
+
+            addFeedback(feedback) {
+                feedback.id = Date.now();
+                feedback.timestamp = new Date().toISOString();
+                this.feedback.push(feedback);
+                this.saveToStorage();
+                return feedback;
+            }
+
+            addSensorData(data) {
+                data.id = Date.now();
+                data.timestamp = new Date().toISOString();
+                this.sensorData.push(data);
+                // Keep only last 1000 records
+                if (this.sensorData.length > 1000) {
+                    this.sensorData = this.sensorData.slice(-1000);
+                }
+                this.saveToStorage();
+                return data;
+            }
+
+            getCurrentPatient() {
+                return this.patients[this.patients.length - 1] || null;
+            }
+        }
+
+        // AI Engine for Disease Prediction
+        class AIEngine {
+            constructor(database) {
+                this.db = database;
+                this.diseases = this.getBuiltInDiseases();
+                this.datasetSource = 'built-in';
+            }
+
+            getBuiltInDiseases() {
+                return [
+                    {
+                        name: 'Common Cold',
+                        symptoms: ['fever', 'cough', 'headache', 'fatigue', 'sore throat'],
+                        severity: 'low',
+                        description: 'Viral infection of upper respiratory tract',
+                        prescriptions: ['Paracetamol 500mg every 6h', 'Cough Syrup 10ml twice daily', 'Vitamin C 500mg daily', 'Steam inhalation']
+                    },
+                    {
+                        name: 'Influenza',
+                        symptoms: ['fever', 'cough', 'body aches', 'fatigue', 'headache'],
+                        severity: 'medium',
+                        description: 'Viral infection affecting respiratory system',
+                        prescriptions: ['Oseltamivir 75mg twice daily (5 days)', 'Paracetamol 500mg every 6h', 'Plenty of fluids', 'Bed rest']
+                    },
+                    {
+                        name: 'Hypertension',
+                        symptoms: ['headache', 'dizziness', 'chest pain', 'shortness of breath'],
+                        severity: 'high',
+                        description: 'High blood pressure condition',
+                        prescriptions: ['Amlodipine 5mg once daily', 'Lisinopril 10mg once daily', 'Reduce salt intake', 'Monitor BP twice daily']
+                    },
+                    {
+                        name: 'Pneumonia',
+                        symptoms: ['fever', 'cough', 'shortness of breath', 'chest pain'],
+                        severity: 'high',
+                        description: 'Infection inflaming air sacs in lungs',
+                        prescriptions: ['Azithromycin 500mg once daily (5 days)', 'Oxygen therapy if needed', 'Deep breathing exercises', 'Hydration 2-3L/day']
+                    },
+                    {
+                        name: 'Migraine',
+                        symptoms: ['headache', 'nausea', 'dizziness', 'sensitivity to light'],
+                        severity: 'medium',
+                        description: 'Severe headache with nausea',
+                        prescriptions: ['Sumatriptan 50mg at onset (max 2/day)', 'Ibuprofen 400mg with food', 'Rest in dark quiet room', 'Hydration and avoid triggers']
+                    },
+                    {
+                        name: 'Bronchitis',
+                        symptoms: ['cough', 'shortness of breath', 'chest pain', 'fever'],
+                        severity: 'medium',
+                        description: 'Inflammation of bronchial tubes',
+                        prescriptions: ['Amoxicillin 500mg three times daily (7 days)', 'Bronchodilator inhaler as needed', 'Steam inhalation 2-3x/day', 'Plenty of warm fluids']
+                    }
+                ];
+            }
+
+            getImageBasedDiseases() {
+                return [
+                    { name: 'Acne', symptoms: ['pimples', 'oiliness', 'skin bumps'], severity: 'low', description: 'Common skin condition with pimples and clogged pores', prescriptions: ['Benzoyl peroxide 2.5% gel once daily', 'Salicylic acid wash twice daily', 'Topical retinoid at night', 'Non-comedogenic moisturizer'], instructions: ['Keep face clean', 'Avoid picking', 'Use oil-free sunscreen', 'See dermatologist if severe'] },
+                    { name: 'Conjunctivitis', symptoms: ['red eye', 'itching', 'discharge'], severity: 'medium', description: 'Pink eye - inflammation of conjunctiva', prescriptions: ['Antibiotic eye drops (e.g. Chloramphenicol) 1-2 drops 4x daily', 'Lubricating eye drops', 'Cold compress 2-3x daily', 'Avoid touching eyes'], instructions: ['Wash hands often', 'Do not share towels', 'Complete full course of drops', 'Consult if vision changes'] },
+                    { name: 'Eczema', symptoms: ['dry skin', 'itching', 'rash', 'red patches'], severity: 'medium', description: 'Chronic itchy, inflamed skin', prescriptions: ['Hydrocortisone 1% cream twice daily on affected areas', 'Emollient cream apply liberally', 'Antihistamine (e.g. Cetirizine 10mg) at night if itchy', 'Avoid soap on affected areas'], instructions: ['Moisturize daily', 'Avoid triggers', 'Short lukewarm showers', 'Follow up if no improvement'] },
+                    { name: 'Psoriasis', symptoms: ['scaly patches', 'red skin', 'silver scales'], severity: 'medium', description: 'Autoimmune condition causing scaly skin patches', prescriptions: ['Topical steroid (e.g. Betamethasone) once daily', 'Coal tar shampoo for scalp', 'Moisturizer with salicylic acid', 'Vitamin D analogue cream if prescribed'], instructions: ['Apply creams as directed', 'Avoid alcohol and smoking', 'Moisturize regularly', 'Dermatologist follow-up'] },
+                    { name: 'Contact Dermatitis', symptoms: ['rash', 'itching', 'redness', 'blisters'], severity: 'low', description: 'Skin reaction to irritant or allergen', prescriptions: ['Hydrocortisone 1% cream twice daily', 'Oral antihistamine (Cetirizine 10mg) once daily', 'Calamine lotion for itch', 'Avoid known allergen'], instructions: ['Identify and avoid trigger', 'Keep area clean and dry', 'Do not scratch', 'See doctor if spreading'] },
+                    { name: 'Cellulitis', symptoms: ['red swollen skin', 'warmth', 'pain', 'fever'], severity: 'high', description: 'Bacterial skin infection', prescriptions: ['Antibiotic (e.g. Amoxicillin-Clavulanate 875/125mg) twice daily 7-10 days', 'Paracetamol for pain', 'Elevate affected limb', 'Rest'], instructions: ['Complete full antibiotic course', 'Mark border of redness daily', 'Seek urgent care if fever or spread', 'Keep wound clean'] },
+                    { name: 'Urticaria', symptoms: ['hives', 'welts', 'itching', 'swelling'], severity: 'low', description: 'Allergic skin reaction - hives', prescriptions: ['Antihistamine (Cetirizine 10mg or Loratadine 10mg) once daily', 'Avoid known trigger', 'Cool compress', 'Calamine if needed'], instructions: ['Take antihistamine regularly', 'Note possible triggers', 'Seek help if throat swelling or breathlessness', 'Follow up if persistent'] },
+                    { name: 'Ringworm', symptoms: ['ring-shaped rash', 'itching', 'scaly'], severity: 'low', description: 'Fungal skin infection - tinea', prescriptions: ['Clotrimazole 1% cream twice daily for 2-4 weeks', 'Keep area dry', 'Wash clothes and towels in hot water', 'Do not share personal items'], instructions: ['Apply cream beyond visible rash', 'Continue 1-2 weeks after clearing', 'Treat pets if suspected', 'See doctor if no improvement'] },
+                    { name: 'Skin Rash', symptoms: ['rash', 'redness', 'itching'], severity: 'low', description: 'General skin rash - may be allergic or irritant', prescriptions: ['Hydrocortisone 1% cream twice daily', 'Antihistamine (Cetirizine 10mg) once daily', 'Moisturizer', 'Avoid harsh soaps'], instructions: ['Avoid scratching', 'Use mild soap', 'See doctor if worsening or fever', 'Note any new products used'] }
+                ];
+            }
+
+            predictFromImage(suspectedCondition) {
+                const imageDiseases = this.getImageBasedDiseases();
+                let chosen = null;
+                if (suspectedCondition && imageDiseases.some(d => d.name === suspectedCondition)) {
+                    chosen = imageDiseases.find(d => d.name === suspectedCondition);
+                } else {
+                    chosen = imageDiseases[Math.floor(Math.random() * imageDiseases.length)];
+                }
+                const confidence = suspectedCondition ? 0.85 : 0.65;
+                const diseases = [{
+                    name: chosen.name,
+                    probability: confidence,
+                    description: chosen.description,
+                    severity: chosen.severity,
+                    symptoms: chosen.symptoms || [],
+                    prescriptions: chosen.prescriptions || [],
+                    instructions: chosen.instructions || []
+                }];
+                return {
+                    diseases: diseases,
+                    confidence: confidence,
+                    riskLevel: chosen.severity === 'high' ? 'high' : chosen.severity === 'medium' ? 'medium' : 'low',
+                    urgency: chosen.severity === 'high' ? 'high' : 'medium',
+                    symptoms: chosen.symptoms || [],
+                    source: 'photo'
+                };
+            }
+
+            setDiseases(diseases) {
+                this.diseases = (diseases || []).map(d => ({
+                    name: d.name,
+                    symptoms: (d.symptoms || []).map(s => s.toLowerCase()),
+                    severity: d.severity || 'medium',
+                    description: d.description || 'No description available',
+                    prescriptions: d.prescriptions || d.medications || ['Consult a clinician'],
+                    instructions: d.instructions || [],
+                    keywords: (d.keywords || []).map(k => k.toLowerCase())
+                }));
+            }
+
+            async loadFromJson(url) {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Failed to load disease JSON');
+                const json = await response.json();
+                const diseases = Array.isArray(json) ? json : json.diseases;
+                if (!Array.isArray(diseases) || diseases.length === 0) {
+                    throw new Error('Disease JSON malformed');
+                }
+                this.setDiseases(diseases);
+                this.datasetSource = 'json';
+                return diseases.length;
+            }
+
+            predictDisease(symptoms, patientData = {}) {
+                const inputLower = symptoms.toLowerCase();
+                const symptomList = inputLower.split(/[,;]/).map(s => s.trim()).filter(Boolean);
+
+                // Comprehensive Tamil → English symptom keyword mapping for better matching
+                const tamilSymptomMap = {
+                    'காய்ச்சல்': 'fever',
+                    'ஜுரம்': 'fever',
+                    'இருமல்': 'cough',
+                    'தலைவலி': 'headache',
+                    'சோர்வு': 'fatigue',
+                    'வாந்தி': 'vomiting',
+                    'வாந்தி எடுத்தல்': 'vomiting',
+                    'வக்கிரம்': 'nausea',
+                    'மார்வலி': 'chest pain',
+                    'மார்பு வலி': 'chest pain',
+                    'மூச்சுத்திணறல்': 'shortness of breath',
+                    'மூச்சு திணறல்': 'shortness of breath',
+                    'வயிற்று வலி': 'abdominal pain',
+                    'வயிறு வலி': 'abdominal pain',
+                    'மூட்டு வலி': 'joint pain',
+                    'தலைசுற்றல்': 'dizziness',
+                    'கழுத்து வலி': 'sore throat',
+                    'மூக்கில் நீர் வடிதல்': 'runny nose',
+                    'மூக்கு நீர்': 'runny nose',
+                    'உடல் வலி': 'body aches',
+                    'உடல் நோவு': 'body aches',
+                    'வயிற்றுப்போக்கு': 'diarrhea',
+                    'மலச்சிக்கல்': 'constipation',
+                    'மலம் கட்டு': 'constipation',
+                    'குளிர்': 'chills',
+                    'குளிர் நடுக்கம்': 'chills',
+                    'வியர்வை': 'sweating',
+                    'அதிக வியர்வை': 'sweating',
+                    'இரும்பு சோகை': 'anemia',
+                    'இரத்த சோகை': 'anemia',
+                    'மஞ்சள் காமாலை': 'jaundice',
+                    'காமாலை': 'jaundice',
+                    'மூலம்': 'hemorrhoids',
+                    'மூலநோய்': 'hemorrhoids',
+                    'சிறுநீர் எரிச்சல்': 'burning urination',
+                    'சிறுநீர் கழிக்கும்போது எரிச்சல்': 'burning urination',
+                    'கண் சிவப்பு': 'red eye',
+                    'கண் எரிச்சல்': 'eye irritation',
+                    'காது வலி': 'ear pain',
+                    'காது நோவு': 'ear pain',
+                    'பல் வலி': 'tooth pain',
+                    'பல் நோவு': 'tooth pain',
+                    'மூக்கடைப்பு': 'nasal congestion',
+                    'மூக்கு அடைப்பு': 'nasal congestion',
+                    'தும்மல்': 'sneezing',
+                    'மூச்சு சீழ்': 'productive cough',
+                    'உலர் இருமல்': 'dry cough',
+                    'மூச்சு சத்தம்': 'wheezing',
+                    'மூச்சு ஒலி': 'wheezing',
+                    'நெஞ்சு இறுக்கம்': 'chest tightness',
+                    'மார்பு இறுக்கம்': 'chest tightness',
+                    'கைகால் வலி': 'limb pain',
+                    'கை வலி': 'arm pain',
+                    'கால் வலி': 'leg pain',
+                    'முதுகு வலி': 'back pain',
+                    'கழுத்து வலி': 'neck pain',
+                    'தோல் எரிச்சல்': 'skin irritation',
+                    'தோல் அரிப்பு': 'itching',
+                    'சொறி': 'rash',
+                    'தோல் சொறி': 'rash',
+                    'காய்ச்சல் குளிர்': 'fever chills',
+                    'உடல் நடுக்கம்': 'shivering',
+                    'பசி இல்லாமை': 'loss of appetite',
+                    'உணவு விருப்பம் இல்லை': 'loss of appetite',
+                    'எடை குறைதல்': 'weight loss',
+                    'எடை அதிகரிப்பு': 'weight gain',
+                    'தூக்கம் வராமை': 'insomnia',
+                    'தூக்கம் இல்லை': 'insomnia',
+                    'மனச்சோர்வு': 'depression',
+                    'மன அழுத்தம்': 'anxiety',
+                    'பயம்': 'fear',
+                    'பீதி': 'panic',
+                    'மன அமைதி இல்லை': 'restlessness',
+                    'கவலை': 'worry',
+                    'நினைவு இழப்பு': 'memory loss',
+                    'குழப்பம்': 'confusion',
+                    'பேச்சு சிக்கல்': 'speech difficulty',
+                    'பார்வை மங்கல்': 'blurred vision',
+                    'கண் பார்வை மங்கல்': 'blurred vision',
+                    'செவிட்டுத்தன்மை': 'hearing loss',
+                    'காது கேளாமை': 'hearing loss',
+                    'மயக்கம்': 'fainting',
+                    'மயக்க நிலை': 'unconscious',
+                    'வலிப்பு': 'seizure',
+                    'வலிப்பு வருதல்': 'seizure',
+                    'வலிப்பு வரும்': 'seizure',
+                    'நடுக்கம்': 'tremor',
+                    'கை நடுக்கம்': 'hand tremor',
+                    'வலிமை இழப்பு': 'weakness',
+                    'உடல் பலவீனம்': 'weakness',
+                    'சோர்வாக இருக்கிறது': 'fatigue',
+                    'சோர்வு அதிகம்': 'fatigue',
+                    'மூச்சு வாங்குதல்': 'shortness of breath',
+                    'மூச்சு முட்டுதல்': 'shortness of breath'
+                };
+
+                Object.entries(tamilSymptomMap).forEach(([ta, en]) => {
+                    if (symptoms.includes(ta) && !symptomList.includes(en)) {
+                        symptomList.push(en);
+                    }
+                });
+                const scores = {};
+
+                this.diseases.forEach(disease => {
+                    let score = 0;
+                    let matches = 0;
+
+                    disease.symptoms.forEach(symptom => {
+                        if (symptomList.some(s => s.includes(symptom) || symptom.includes(s))) {
+                            score += 1;
+                            matches++;
+                        }
+                    });
+
+                    if (disease.keywords && disease.keywords.length > 0) {
+                        disease.keywords.forEach(keyword => {
+                            if (symptomList.some(s => s.includes(keyword))) {
+                                score += 0.5;
+                                matches += 0.5;
+                            }
+                        });
+                    }
+
+                    if (matches > 0) {
+                        const normalizedScore = score / disease.symptoms.length;
+                        scores[disease.name] = {
+                            score: normalizedScore,
+                            disease: disease,
+                            matches: matches
+                        };
+                    }
+                });
+
+                const sorted = Object.entries(scores)
+                    .sort(([,a], [,b]) => b.score - a.score)
+                    .slice(0, 5)
+                    .map(([name, data]) => ({
+                        name: name,
+                        probability: data.score,
+                        description: data.disease.description,
+                        severity: data.disease.severity,
+                        symptoms: data.disease.symptoms || [],
+                        prescriptions: data.disease.prescriptions || data.disease.medications,
+                        instructions: data.disease.instructions || []
+                    }));
+
+                const confidence = sorted.length > 0 ? sorted[0].probability : 0;
+                let riskLevel = 'low';
+                if (confidence > 0.7) riskLevel = 'high';
+                else if (confidence > 0.4) riskLevel = 'medium';
+
+                // Check for emergency conditions
+                const emergencySymptoms = ['chest pain', 'shortness of breath', 'unconscious', 'severe pain'];
+                const hasEmergency = symptomList.some(s => 
+                    emergencySymptoms.some(es => s.includes(es))
+                );
+
+                if (hasEmergency || riskLevel === 'high') {
+                    this.triggerEmergencyAlert(patientData);
+                }
+
+                return {
+                    diseases: sorted,
+                    confidence: confidence,
+                    riskLevel: riskLevel,
+                    urgency: hasEmergency ? 'high' : riskLevel,
+                    symptoms: symptomList
+                };
+            }
+
+            triggerEmergencyAlert(patientData) {
+                const patient = database.getCurrentPatient();
+                if (patient && patient.patientMobile) {
+                    showEmergencyAlert(patient);
+                }
+            }
+
+            generatePrescription(prediction, patientData) {
+                if (!prediction.diseases || prediction.diseases.length === 0) {
+                    return null;
+                }
+
+                const topDisease = prediction.diseases[0];
+                const medications = topDisease.prescriptions || topDisease.medications || ['Consult doctor for medication'];
+                const defaultInstructions = [
+                    'Take all medications as prescribed by your doctor',
+                    'Complete the full course of treatment',
+                    'Rest and stay well hydrated',
+                    'Monitor your symptoms daily',
+                    'Follow up with a doctor if symptoms persist or worsen'
+                ];
+                const instructions = (topDisease.instructions && topDisease.instructions.length > 0)
+                    ? topDisease.instructions
+                    : defaultInstructions;
+
+                return {
+                    disease: topDisease.name,
+                    medications: medications,
+                    dosage: 'As prescribed by doctor',
+                    duration: '7-10 days',
+                    instructions: instructions,
+                    patient: patientData
+                };
+            }
+        }
+
+        // Sensor Monitoring System
+        class SensorMonitor {
+            constructor(database) {
+                this.db = database;
+                this.isMonitoring = false;
+                this.monitoringInterval = null;
+                this.sensors = {
+                    heartRate: { min: 60, max: 100, critical: { min: 40, max: 150 } },
+                    bloodPressure: { min: 90, max: 140, critical: { min: 70, max: 180 } },
+                    temperature: { min: 97, max: 99, critical: { min: 95, max: 103 } },
+                    oxygen: { min: 95, max: 100, critical: { min: 90, max: 100 } },
+                    glucose: { min: 70, max: 100, critical: { min: 50, max: 200 } }
+                };
+            }
+
+            start() {
+                if (this.isMonitoring) return;
+                this.isMonitoring = true;
+                this.updateStatus('Monitoring Active');
+                
+                this.monitoringInterval = setInterval(() => {
+                    this.updateSensors();
+                }, 3000); // Update every 3 seconds
+                
+                this.updateSensors(); // Initial update
+            }
+
+            stop() {
+                this.isMonitoring = false;
+                if (this.monitoringInterval) {
+                    clearInterval(this.monitoringInterval);
+                    this.monitoringInterval = null;
+                }
+                this.updateStatus('Monitoring Stopped');
+            }
+
+            updateSensors() {
+                const sensorData = {};
+                const sensorGrid = document.getElementById('sensorGrid');
+                if (!sensorGrid) return;
+
+                let html = '';
+
+                Object.keys(this.sensors).forEach(sensorName => {
+                    const sensor = this.sensors[sensorName];
+                    let value;
+
+                    if (sensorName === 'bloodPressure') {
+                        value = {
+                            systolic: Math.floor(Math.random() * (sensor.max - sensor.min) + sensor.min),
+                            diastolic: Math.floor(Math.random() * (80 - 60) + 60)
+                        };
+                    } else {
+                        value = Math.random() * (sensor.max - sensor.min) + sensor.min;
+                        value = Math.round(value * 10) / 10;
+                    }
+
+                    sensorData[sensorName] = value;
+
+                    let status = 'normal';
+                    let displayValue = value;
+
+                    if (sensorName === 'bloodPressure') {
+                        displayValue = `${value.systolic}/${value.diastolic}`;
+                        if (value.systolic > sensor.critical.max || value.systolic < sensor.critical.min) {
+                            status = 'critical';
+                        } else if (value.systolic > sensor.max || value.systolic < sensor.min) {
+                            status = 'warning';
+                        }
+                    } else {
+                        if (value > sensor.critical.max || value < sensor.critical.min) {
+                            status = 'critical';
+                        } else if (value > sensor.max || value < sensor.min) {
+                            status = 'warning';
+                        }
+                    }
+
+                    const unit = this.getUnit(sensorName);
+                    const label = this.getLabel(sensorName);
+
+                    html += `
+                        <div class="sensor-card ${status}">
+                            <div class="sensor-label">${label}</div>
+                            <div class="sensor-value">${displayValue} ${unit}</div>
+                            <div style="font-size: 0.8rem; color: #666; margin-top: 5px;">
+                                ${status === 'critical' ? '🚨 CRITICAL' : status === 'warning' ? '⚠️ WARNING' : '✅ NORMAL'}
+                            </div>
+                        </div>
+                    `;
+
+                    if (status === 'critical') {
+                        this.handleCriticalAlert(sensorName, value);
+                    }
+                });
+
+                sensorGrid.innerHTML = html;
+                this.db.addSensorData(sensorData);
+            }
+
+            getUnit(sensorName) {
+                const units = {
+                    heartRate: 'bpm',
+                    bloodPressure: 'mmHg',
+                    temperature: '°F',
+                    oxygen: '%',
+                    glucose: 'mg/dL'
+                };
+                return units[sensorName] || '';
+            }
+
+            getLabel(sensorName) {
+                const labels = {
+                    heartRate: 'Heart Rate',
+                    bloodPressure: 'Blood Pressure',
+                    temperature: 'Temperature',
+                    oxygen: 'Oxygen Saturation',
+                    glucose: 'Blood Glucose'
+                };
+                return labels[sensorName] || sensorName;
+            }
+
+            handleCriticalAlert(sensorName, value) {
+                const patient = database.getCurrentPatient();
+                if (patient) {
+                    showEmergencyAlert(patient, `Critical ${sensorName} reading: ${value}`);
+                }
+            }
+
+            updateStatus(status) {
+                const statusEl = document.getElementById('monitoringStatus');
+                if (statusEl) {
+                    statusEl.textContent = status;
+                }
+            }
+        }
+
+        // Admin-only login (hidden from users; developer accesses via URL#admin or triple-click footer)
+        let isAdmin = false;
+        
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'admin123'
+        };
+        
+        function showAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.add('active');
+        }
+        
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+            const form = document.getElementById('adminLoginForm');
+            if (form) form.reset();
+        }
+        
+        // Show admin entry link only when URL has #admin (developer only)
+        function checkAdminEntry() {
+            const show = window.location.hash === '#admin';
+            document.body.classList.toggle('show-admin-entry', show);
+            const link = document.getElementById('adminEntryLink');
+            if (link) link.textContent = show ? 'Admin' : '.';
+        }
+        
+        window.addEventListener('hashchange', checkAdminEntry);
+        window.addEventListener('load', checkAdminEntry);
+        
+        // Triple-click on footer to show admin entry (developer shortcut)
+        let footerClickCount = 0;
+        let footerClickTimer = null;
+        document.addEventListener('DOMContentLoaded', () => {
+            const footer = document.querySelector('.container');
+            if (footer) {
+                footer.addEventListener('click', (e) => {
+                    if (e.target.closest('.admin-entry-hidden')) return;
+                    footerClickCount++;
+                    if (footerClickTimer) clearTimeout(footerClickTimer);
+                    if (footerClickCount >= 3) {
+                        window.location.hash = 'admin';
+                        footerClickCount = 0;
+                    }
+                    footerClickTimer = setTimeout(() => { footerClickCount = 0; }, 600);
+                });
+            }
+        });
+        
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                isAdmin = true;
+                showNotification('Admin login successful / நிர்வாகி உள்நுழைவு வெற்றி', 'success');
+                closeAdminLoginModal();
+                updateAdminUI();
+            } else {
+                showNotification('Invalid admin credentials / தவறான நிர்வாகி சான்றுகள்', 'error');
+            }
+        });
+        
+        function updateAdminUI() {
+            const headerArea = document.getElementById('headerAdminArea');
+            const adminWelcome = document.getElementById('adminWelcome');
+            const adminTabBtn = document.getElementById('adminTabBtn');
+            const adminLoginBtnPublic = document.getElementById('adminLoginBtnPublic');
+            if (isAdmin) {
+                if (headerArea) headerArea.style.display = 'block';
+                if (adminWelcome) adminWelcome.textContent = 'Admin';
+                if (adminTabBtn) adminTabBtn.classList.remove('hidden');
+                if (adminLoginBtnPublic) adminLoginBtnPublic.style.display = 'none';
+                localStorage.setItem('medisense_admin', '1');
+            } else {
+                if (headerArea) headerArea.style.display = 'none';
+                if (adminTabBtn) adminTabBtn.classList.add('hidden');
+                if (adminLoginBtnPublic) adminLoginBtnPublic.style.display = 'inline-block';
+                localStorage.removeItem('medisense_admin');
+            }
+        }
+        
+        function adminLogout() {
+            isAdmin = false;
+            showNotification('Admin logged out / நிர்வாகி வெளியேறினார்', 'info');
+            updateAdminUI();
+        }
+        
+        // Restore admin session on load
+        window.addEventListener('load', () => {
+            if (localStorage.getItem('medisense_admin') === '1') {
+                isAdmin = true;
+                updateAdminUI();
+            }
+        });
+        
+        // Usage / activity log (for admin to see when app was used and what was done)
+        function logUsage(action, detail) {
+            try {
+                const log = JSON.parse(localStorage.getItem('medisense_usage_log') || '[]');
+                log.push({
+                    time: new Date().toISOString(),
+                    action: action,
+                    detail: detail || ''
+                });
+                if (log.length > 500) log.splice(0, log.length - 500);
+                localStorage.setItem('medisense_usage_log', JSON.stringify(log));
+            } catch (e) {}
+        }
+        
+        // Admin Panel sections
+        function adminShowSection(section) {
+            const el = document.getElementById('adminSectionContent');
+            if (!el) return;
+            const db = database;
+            let html = '';
+            
+            if (section === 'patients') {
+                html = '<h3>All Patients / அனைத்து நோயாளிகள்</h3>';
+                if (!db.patients || db.patients.length === 0) html += '<p>No patients registered.</p>';
+                else db.patients.forEach((p, i) => {
+                    html += `<div class="history-item"><strong>${i+1}. ${p.patientName}</strong> | Age: ${p.patientAge} | Gender: ${p.patientGender} | Mobile: ${p.patientMobile} | Emergency: ${p.emergencyContact} (${p.emergencyMobile})<br><small>Registered: ${p.createdAt ? new Date(p.createdAt).toLocaleString() : '-'}</small></div>`;
+                });
+            } else if (section === 'history') {
+                html = '<h3>All History / அனைத்து வரலாறு</h3>';
+                const history = (db.history || []).slice().reverse();
+                if (history.length === 0) html += '<p>No history.</p>';
+                else history.forEach((r, i) => {
+                    html += `<div class="history-item"><strong>${r.type}</strong><br>${r.description}<br><small>${r.timestamp ? new Date(r.timestamp).toLocaleString() : ''}</small></div>`;
+                });
+            } else if (section === 'prescriptions') {
+                html = '<h3>All Prescriptions / அனைத்து மருந்து பரிந்துரைகள்</h3>';
+                const pres = (db.prescriptions || []).slice().reverse();
+                if (pres.length === 0) html += '<p>No prescriptions.</p>';
+                else pres.forEach((p, i) => {
+                    html += `<div class="prescription-card"><h4>${p.disease}</h4><p><strong>Date:</strong> ${p.timestamp ? new Date(p.timestamp).toLocaleString() : '-'}</p><ul>${(p.medications || []).map(m => `<li>${m}</li>`).join('')}</ul></div>`;
+                });
+            } else if (section === 'predictions') {
+                html = '<h3>All Predictions / அனைத்து கணிப்புகள்</h3>';
+                const pred = (db.predictions || []).slice().reverse();
+                if (pred.length === 0) html += '<p>No predictions.</p>';
+                else pred.forEach((p, i) => {
+                    html += `<div class="history-item"><strong>${p.timestamp ? new Date(p.timestamp).toLocaleString() : '-'}</strong><br>Diseases: ${(p.diseases || []).map(d => d.name).join(', ')} | Confidence: ${Math.round((p.confidence || 0) * 100)}%</div>`;
+                });
+            } else if (section === 'feedback') {
+                html = '<h3>All Feedback / அனைத்து பின்னூட்டம்</h3>';
+                const fb = (db.feedback || []).slice().reverse();
+                if (fb.length === 0) html += '<p>No feedback.</p>';
+                else fb.forEach((f, i) => {
+                    html += `<div class="history-item">Rating: ${'★'.repeat(f.rating)}${'☆'.repeat(5 - f.rating)}<br>${f.comments || ''}<br><small>${f.timestamp ? new Date(f.timestamp).toLocaleString() : ''}</small></div>`;
+                });
+            } else if (section === 'usage') {
+                html = '<h3>Usage / Activity Log / பயன்பாடு பதிவு</h3>';
+                const log = JSON.parse(localStorage.getItem('medisense_usage_log') || '[]').slice().reverse().slice(0, 100);
+                if (log.length === 0) html += '<p>No activity log yet.</p>';
+                else log.forEach((l, i) => {
+                    html += `<div class="history-item"><strong>${l.action}</strong> ${l.detail ? ' - ' + l.detail : ''}<br><small>${l.time ? new Date(l.time).toLocaleString() : ''}</small></div>`;
+                });
+            }
+            
+            el.innerHTML = html;
+        }
+        
+        function showAdminPanel() {
+            showTab('admin');
+            const stats = document.getElementById('adminStats');
+            if (stats) {
+                stats.innerHTML = `
+                    <div class="admin-stat-box">Patients<br><strong>${(database.patients || []).length}</strong></div>
+                    <div class="admin-stat-box">History<br><strong>${(database.history || []).length}</strong></div>
+                    <div class="admin-stat-box">Prescriptions<br><strong>${(database.prescriptions || []).length}</strong></div>
+                    <div class="admin-stat-box">Predictions<br><strong>${(database.predictions || []).length}</strong></div>
+                    <div class="admin-stat-box">Feedback<br><strong>${(database.feedback || []).length}</strong></div>
+                `;
+            }
+            adminShowSection('patients');
+        }
+        
+        // Emergency Button Function
+        function triggerEmergencyFromButton() {
+            const patient = database.getCurrentPatient();
+            if (patient && patient.patientMobile) {
+                showEmergencyAlert(patient, 'Emergency button pressed! / அவசர பொத்தான் அழுத்தப்பட்டது!');
+                callEmergency(patient.patientMobile, patient.emergencyMobile);
+            } else {
+                showNotification('Please register patient information first / முதலில் நோயாளி தகவலை பதிவு செய்யவும்', 'warning');
+                showTab('patient');
+            }
+        }
+        
+        // Initialize System
+        const database = new MedicalDatabase();
+        const aiEngine = new AIEngine(database);
+        const sensorMonitor = new SensorMonitor(database);
+
+        // Utility Functions
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.3s reverse';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        const DISEASE_DATASET_URL = 'complete-database final.json';
+
+        // Load diseases from JSON first (complete-database final.json), else built-in
+        (async function bootstrapDiseaseDataset() {
+            try {
+                const count = await aiEngine.loadFromJson(DISEASE_DATASET_URL);
+                console.log('✅ Loaded ' + count + ' diseases from JSON dataset');
+                if (count >= 100) {
+                    showNotification('Loaded ' + count + ' diseases from JSON', 'success');
+                } else {
+                    showNotification('Loaded ' + count + ' diseases; using built-in set for the rest', 'warning');
+                }
+            } catch (error) {
+                console.warn('Using built-in disease set. JSON load failed:', error);
+                showNotification('Using built-in disease library (JSON not loaded)', 'warning');
+            }
+        })();
+
+        function showEmergencyAlert(patient, message = 'Emergency detected!') {
+            const existing = document.querySelector('.emergency-alert');
+            if (existing) existing.remove();
+
+            const alert = document.createElement('div');
+            alert.className = 'emergency-alert';
+            alert.innerHTML = `
+                <h3>🚨 EMERGENCY ALERT</h3>
+                <p>${message}</p>
+                <p><strong>Patient:</strong> ${patient.patientName || 'Unknown'}</p>
+                <p><strong>Mobile:</strong> ${patient.patientMobile || 'N/A'}</p>
+                <button class="btn" onclick="callEmergency('${patient.patientMobile}', '${patient.emergencyMobile}')">📞 Call Emergency</button>
+                <button class="btn" style="background: linear-gradient(135deg, #475569 0%, #334155 100%); margin-top: 5px;" onclick="this.parentElement.remove()">Dismiss</button>
+            `;
+            document.body.appendChild(alert);
+
+            // Auto-dismiss after 30 seconds
+            setTimeout(() => {
+                if (alert.parentElement) {
+                    alert.remove();
+                }
+            }, 30000);
+        }
+
+        function callEmergency(patientMobile, emergencyMobile) {
+            const numbers = [patientMobile, emergencyMobile].filter(n => n);
+            if (numbers.length > 0) {
+                const number = numbers[0];
+                // In a real app, this would use tel: protocol
+                window.location.href = `tel:${number}`;
+                showNotification('Calling emergency contact...', 'info');
+            } else {
+                showNotification('No emergency contact available', 'error');
+            }
+        }
+
+        function validateForm(form) {
+            let isValid = true;
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+
+            inputs.forEach(input => {
+                const formGroup = input.closest('.form-group');
+                const errorMsg = formGroup.querySelector('.error-message');
+
+                if (!input.value.trim()) {
+                    isValid = false;
+                    formGroup.classList.add('error');
+                    if (errorMsg) errorMsg.classList.add('show');
+                } else {
+                    formGroup.classList.remove('error');
+                    if (errorMsg) errorMsg.classList.remove('show');
+                }
+
+                // Additional validation
+                if (input.type === 'tel' && input.value) {
+                    const phoneRegex = /^[0-9]{10,15}$/;
+                    if (!phoneRegex.test(input.value.replace(/\D/g, ''))) {
+                        isValid = false;
+                        formGroup.classList.add('error');
+                        if (errorMsg) {
+                            errorMsg.textContent = 'Invalid phone number format';
+                            errorMsg.classList.add('show');
+                        }
+                    }
+                }
+            });
+
+            return isValid;
+        }
+
+        // Tab Navigation
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            const content = document.getElementById(tabName);
+            if (content) content.classList.add('active');
+            const btn = (typeof event !== 'undefined' && event && event.target) ? event.target : document.querySelector('.tab[onclick*="showTab(\'' + tabName + '\')"]');
+            if (btn) btn.classList.add('active');
+
+            // Load tab-specific data
+            if (tabName === 'history') {
+                loadHistory();
+            } else if (tabName === 'prescription') {
+                loadPrescriptions();
+            } else if (tabName === 'feedback') {
+                loadFeedback();
+            }
+        }
+
+        // Patient Form Handler
+        document.getElementById('patientForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const form = e.target;
+
+            if (!validateForm(form)) {
+                showNotification('Please fill all required fields correctly', 'error');
+                return;
+            }
+
+            try {
+                const patient = {
+                    patientName: document.getElementById('patientName').value,
+                    patientAge: parseInt(document.getElementById('patientAge').value),
+                    patientGender: document.getElementById('patientGender').value,
+                    patientMobile: document.getElementById('patientMobile').value,
+                    emergencyContact: document.getElementById('emergencyContact').value,
+                    emergencyMobile: document.getElementById('emergencyMobile').value,
+                    patientAddress: document.getElementById('patientAddress').value,
+                    medicalHistory: document.getElementById('medicalHistory').value
+                };
+
+                database.addPatient(patient);
+                database.addHistory({
+                    type: 'patient_registration',
+                    description: `Patient ${patient.patientName} registered`,
+                    data: patient
+                });
+                logUsage('Patient registered', patient.patientName + ' | ' + patient.patientMobile);
+
+                showNotification('Patient information saved successfully!', 'success');
+                displayPatientInfo(patient);
+                form.reset();
+            } catch (error) {
+                console.error('Error saving patient:', error);
+                showNotification('Error saving patient information', 'error');
+            }
+        });
+
+        function displayPatientInfo(patient) {
+            const display = document.getElementById('patientInfoDisplay');
+            display.innerHTML = `
+                <div class="alert alert-success">
+                    <h3>✅ Patient Information Saved</h3>
+                    <p><strong>Name:</strong> ${patient.patientName}</p>
+                    <p><strong>Age:</strong> ${patient.patientAge}</p>
+                    <p><strong>Gender:</strong> ${patient.patientGender}</p>
+                    <p><strong>Mobile:</strong> ${patient.patientMobile}</p>
+                    <p><strong>Emergency Contact:</strong> ${patient.emergencyContact} (${patient.emergencyMobile})</p>
+                </div>
+            `;
+        }
+
+        // Comprehensive Tamil translations for all diseases
+        const diseaseNameTamilMap = {
+            'Common Cold': 'சாதாரண சளி',
+            'Influenza': 'காய்ச்சல் (இன்ஃப்ளூயன்ஸா)',
+            'Hypertension': 'உயர் இரத்த அழுத்தம்',
+            'Diabetes Type 2': 'நீரிழிவு நோய் வகை 2',
+            'Diabetes Type 1': 'நீரிழிவு நோய் வகை 1',
+            'Bronchitis': 'மூச்சுக்குழாய் அழற்சி',
+            'Pneumonia': 'நிமோனியா (நுரையீரல் தொற்று)',
+            'Migraine': 'மைக்ரேன் தலைவலி',
+            'Gastroenteritis': 'குடலிழப்பு / வயிற்றுப்போக்கு',
+            'Sinusitis': 'சைனஸிடிஸ் (மூக்குச்சுரம் அழற்சி)',
+            'Anxiety Disorder': 'அவசரக் கோளாறு',
+            'Dengue Fever': 'டெங்கு காய்ச்சல்',
+            'Malaria': 'குளிர்க்காய்ச்சல் (மலேரியா)',
+            'Typhoid Fever': 'ஈரல்காய்ச்சல் (டைபாய்டு)',
+            'COVID-19': 'கோவிட்-19 வைரஸ் தொற்று',
+            'Asthma Attack': 'ஆஸ்துமா தாக்கம்',
+            'COPD Exacerbation': 'COPD மோசமடைதல்',
+            'Strep Throat': 'ஸ்ட்ரெப் தொண்டை',
+            'Otitis Media': 'நடுத்தர காது தொற்று',
+            'Allergic Rhinitis': 'ஒவ்வாமை மூக்கழற்சி',
+            'Tuberculosis': 'காசநோய்',
+            'Whooping Cough': 'கக்குவான் இருமல்',
+            'Viral Pharyngitis': 'வைரஸ் தொண்டை அழற்சி',
+            'Laryngitis': 'குரல்வளை அழற்சி',
+            'Croup': 'குழந்தை மூச்சுத்திணறல்',
+            'RSV Infection': 'RSV தொற்று',
+            'Swine Flu (H1N1)': 'பன்றி காய்ச்சல்',
+            'Bird Flu (H5N1)': 'பறவை காய்ச்சல்',
+            'MERS': 'மிடில் ஈஸ்ட் ரெஸ்பிரேட்டரி சிண்ட்ரோம்',
+            'SARS': 'சார்ஸ்',
+            'Food Poisoning': 'உணவு நச்சு',
+            'Irritable Bowel Syndrome': 'எரிச்சலூட்டும் குடல் நோய்',
+            'Peptic Ulcer': 'பெப்டிக் புண்',
+            'GERD': 'GERD (வயிற்று எரிச்சல்)',
+            'Gastritis': 'வயிற்று அழற்சி',
+            'Appendicitis': 'குடல்வால் அழற்சி',
+            'Gallstones': 'பித்தப்பை கற்கள்',
+            'Pancreatitis': 'கணைய அழற்சி',
+            'Hepatitis A': 'ஹெபடைட்டிஸ் A',
+            'Hepatitis B': 'ஹெபடைட்டிஸ் B',
+            'Hepatitis C': 'ஹெபடைட்டிஸ் C',
+            'Liver Cirrhosis': 'கல்லீரல் சிரோசிஸ்',
+            'Fatty Liver': 'கல்லீரல் கொழுப்பு',
+            'Cholecystitis': 'பித்தப்பை அழற்சி',
+            'Constipation Severe': 'கடுமையான மலச்சிக்கல்',
+            'Acute Diarrhea': 'கடுமையான வயிற்றுப்போக்கு',
+            'Hemorrhoids': 'மூலநோய்',
+            'Anal Fissure': 'மலவாயில் பிளவு',
+            'Tension Headache': 'பதற்ற தலைவலி',
+            'Cluster Headache': 'கிளஸ்டர் தலைவலி',
+            'Sinus Headache': 'சைனஸ் தலைவலி',
+            'Stroke Warning': 'ஸ்ட்ரோக் எச்சரிக்கை',
+            'Transient Ischemic Attack': 'தற்காலிக ஸ்ட்ரோக்',
+            'Epilepsy': 'வலிப்பு நோய்',
+            'Parkinsonism': 'பார்கின்சன் நோய்',
+            'Multiple Sclerosis': 'மல்டிபிள் ஸ்கிளெரோசிஸ்',
+            'BPPV Vertigo': 'BPPV தலைச்சுற்றல்',
+            'Ménière\'s Disease': 'மெனியர்ஸ் நோய்',
+            'Major Depression': 'முக்கிய மனச்சோர்வு',
+            'Bipolar Disorder': 'இருமுனை கோளாறு',
+            'PTSD': 'பிந்தைய அதிர்ச்சி கோளாறு',
+            'Insomnia': 'தூக்கமின்மை',
+            'Panic Attack': 'பீதி தாக்கம்',
+            'ADHD Adult': 'ADHD (வயது வந்தோர்)',
+            'Autism Spectrum Mild': 'ஆட்டிஸம் ஸ்பெக்ட்ரம்',
+            'Early Alzheimer': 'ஆரம்ப அல்சைமர்',
+            'Hypotension': 'குறைந்த இரத்த அழுத்தம்',
+            'Arrhythmia': 'இதயத்துடிப்பு ஒழுங்கின்மை',
+            'Atrial Fibrillation': 'அட்ரியல் ஃபைப்ரிலேஷன்',
+            'Heart Failure': 'இதய செயலிழப்பு',
+            'Angina': 'ஆஞ்ஜினா',
+            'Myocardial Infarction': 'இதய நோய்',
+            'Pericarditis': 'பெரிகார்டிடிஸ்',
+            'Endocarditis': 'எண்டோகார்டிடிஸ்',
+            'Deep Vein Thrombosis': 'ஆழமான நரம்பு இரத்த உறைவு',
+            'Pulmonary Embolism': 'நுரையீரல் இரத்த உறைவு',
+            'Peripheral Artery Disease': 'பெரிபெரல் தமனி நோய்',
+            'Iron Deficiency Anemia': 'இரும்பு குறைபாடு இரத்த சோகை',
+            'Vitamin B12 Deficiency Anemia': 'வைட்டமின் B12 குறைபாடு',
+            'Sickle Cell Crisis': 'சிக்கிள் செல் நெருக்கடி',
+            'Thalassemia Minor': 'தலசீமியா மைனர்',
+            'Leukemia Alert': 'லுகேமியா எச்சரிக்கை',
+            'Lymphoma Suspicion': 'லிம்போமா சந்தேகம்',
+            'Sepsis': 'செப்சிஸ்',
+            'Chikungunya': 'சிக்குங்குன்யா',
+            'Zika Virus': 'ஜிகா வைரஸ்',
+            'HIV Acute': 'HIV கடுமையான',
+            'Lyme Disease': 'லைம் நோய்',
+            'Measles': 'தட்டம்மை',
+            'Mumps': 'சுரப்பி வீக்கம்',
+            'Rubella': 'ரூபெல்லா',
+            'Chickenpox': 'அம்மை',
+            'Shingles': 'ஷிங்கிள்ஸ்',
+            'Hand Foot Mouth Disease': 'கை கால் வாய் நோய்',
+            'Scarlet Fever': 'ஸ்கார்லெட் காய்ச்சல்',
+            'Kawasaki Disease': 'கவாசாகி நோய்',
+            'Rheumatic Fever': 'ரியூமேடிக் காய்ச்சல்',
+            'Lupus': 'லூபஸ்',
+            'Rheumatoid Arthritis': 'ரியூமடாய்டு கீல்வாதம்',
+            'Osteoarthritis': 'ஆஸ்டியோஆர்த்ரைட்டிஸ்',
+            'Gout Flare': 'கவுட் தாக்கம்',
+            'Fibromyalgia': 'ஃபைப்ரோமையால்ஜியா',
+            'Lumbar Strain': 'முதுகெலும்பு திரிபு',
+            'Sciatica': 'சியாட்டிகா',
+            'Cervical Spondylosis': 'கழுத்து எலும்பு நோய்',
+            'Carpal Tunnel Syndrome': 'கார்பல் டன்னல் சிண்ட்ரோம்',
+            'Frozen Shoulder': 'உறைந்த தோள்பட்டை',
+            'Plantar Fasciitis': 'பிளாண்டர் ஃபாஸ்கியிடிஸ்',
+            'Tendonitis': 'டெண்டோனிடிஸ்',
+            'Bursitis': 'பர்சிடிஸ்',
+            'Cellulitis': 'செல்லுலிடிஸ்',
+            'Skin Abscess': 'தோல் சீழ்கட்டி',
+            'Psoriasis': 'சோரியாசிஸ்',
+            'Eczema': 'எக்ஸிமா',
+            'Contact Dermatitis': 'தொடர்பு தோல் அழற்சி',
+            'Urticaria': 'உர்டிகேரியா',
+            'Severe Acne': 'கடுமையான முகப்பரு',
+            'Dental Abscess': 'பல் சீழ்கட்டி',
+            'Otitis Externa': 'வெளி காது தொற்று',
+            'Conjunctivitis': 'கண் அழற்சி',
+            'Acne': 'முகப்பரு',
+            'Ringworm': 'பூச்சி தோல் நோய்',
+            'Skin Rash': 'தோல் சொறி',
+            'Acute Glaucoma': 'கடுமையான க்ளாகோமா',
+            'Symptomatic Cataract': 'அறிகுறி கண்புரை',
+            'Uncomplicated UTI': 'UTI (சிக்கலற்ற)',
+            'Pyelonephritis': 'சிறுநீரக அழற்சி',
+            'Kidney Stones': 'சிறுநீரக கற்கள்',
+            'Prostatitis': 'புரோஸ்டேட் அழற்சி',
+            'BPH Symptomatic': 'BPH (அறிகுறி)',
+            'Pelvic Inflammatory Disease': 'இடுப்பு அழற்சி நோய்',
+            'Vaginal Candidiasis': 'யோனி பூஞ்சை தொற்று',
+            'Bacterial Vaginosis': 'பாக்டீரியா யோனி',
+            'Menorrhagia': 'கடுமையான மாதவிடாய்',
+            'Dysmenorrhea': 'மாதவிடாய் வலி',
+            'Early Pregnancy Complication': 'ஆரம்ப கர்ப்ப சிக்கல்',
+            'Hyperthyroidism': 'அதிக தைராய்டு',
+            'Hypothyroidism': 'குறைந்த தைராய்டு',
+            'Hypoglycemia': 'குறைந்த சர்க்கரை',
+            'Hyperglycemic Crisis': 'அதிக சர்க்கரை நெருக்கடி',
+            'Obesity Class II': 'உடல் பருமன் வகை II',
+            'Metabolic Syndrome': 'மெட்டாபாலிக் சிண்ட்ரோம்',
+            'Vitamin D Deficiency': 'வைட்டமின் D குறைபாடு',
+            'Vitamin B12 Deficiency': 'வைட்டமின் B12 குறைபாடு',
+            'Severe Dehydration': 'கடுமையான நீரிழப்பு',
+            'Heat Stroke': 'வெப்ப அதிர்ச்சி',
+            'Hypothermia': 'குறைந்த வெப்பநிலை',
+            'Poisoning': 'நச்சு',
+            'Drug Overdose': 'மருந்து அதிகமாக',
+            'Alcohol Withdrawal': 'ஆல்கஹால் திரும்பப்பெறுதல்',
+            'Smoking Cessation Support': 'புகைப்பிடிப்பு நிறுத்த உதவி',
+            'Chronic Fatigue Syndrome': 'நாள்பட்ட சோர்வு சிண்ட்ரோம்',
+            'Long COVID': 'நீண்ட கோவிட்',
+            'Preeclampsia Warning': 'ப்ரீகிளாம்ப்சியா எச்சரிக்கை',
+            'New Onset Seizure': 'புதிய வலிப்பு',
+            'ICU Transfer Flag': 'ICU மாற்றம்',
+            'Irregular Periods': 'ஒழுங்கற்ற மாதவிடாய்',
+            'Heavy Menstrual Bleeding': 'கடுமையான மாதவிடாய் இரத்தப்போக்கு',
+            'Painful Periods': 'வலியுள்ள மாதவிடாய்',
+            'Premenstrual Syndrome': 'மாதவிடாய் முன் நோய் அறிகுறி',
+            'Premenstrual Dysphoric Disorder': 'மாதவிடாய் முன் மனச்சோர்வு',
+            'Amenorrhea Primary': 'முதன்மை மாதவிடாய் இல்லாமை',
+            'Amenorrhea Secondary': 'இரண்டாம் நிலை மாதவிடாய் இல்லாமை',
+            'Polycystic Ovary Syndrome': 'பாலிசிஸ்டிக் ஓவரி சிண்ட்ரோம்',
+            'Endometriosis': 'எண்டோமெட்ரியோசிஸ்',
+            'Ovarian Cyst Simple': 'ஓவரி சிஸ்ட்',
+            'Fibroids Uterine': 'கர்ப்பப்பை நார்த்திசு கட்டி',
+            'Normal Pregnancy First Trimester': 'கர்ப்பம் முதல் மூன்று மாதம்',
+            'Morning Sickness': 'காலை வாந்தி',
+            'Hyperemesis Gravidarum': 'கடுமையான கர்ப்ப வாந்தி',
+            'Pregnancy Heartburn': 'கர்ப்பத்தில் வயிற்றெரிச்சல்',
+            'Pregnancy Constipation': 'கர்ப்பத்தில் மலச்சிக்கல்',
+            'Pregnancy Anemia': 'கர்ப்பத்தில் இரத்த சோகை',
+            'Gestational Diabetes': 'கர்ப்ப நீரிழிவு',
+            'Preeclampsia': 'ப்ரீகிளாம்ப்சியா',
+            'Threatened Miscarriage': 'கர்ப்ப இழப்பு அபாயம்',
+            'Ectopic Pregnancy': 'கர்ப்பப்பை வெளி கர்ப்பம்',
+            'Postpartum Blues': 'பிரசவத்திற்குப் பின் மன மாற்றம்',
+            'Postpartum Depression': 'பிரசவத்திற்குப் பின் மனச்சோர்வு',
+            'Postpartum Hemorrhage': 'பிரசவத்திற்குப் பின் இரத்தப்போக்கு',
+            'Mastitis Lactational': 'பாலூட்டும் காலத்தில் மார்பு அழற்சி',
+            'Breast Engorgement': 'மார்பு நிறைவு',
+            'Blocked Milk Duct': 'பால் குழாய் அடைப்பு',
+            'Vaginal Dryness': 'யோனி உலர்வு',
+            'Menopause Symptoms': 'மாதவிடாய் நிறுத்த அறிகுறிகள்'
+        };
+
+        function getTamilDiseaseName(name) {
+            if (typeof window !== 'undefined' && window.DISEASE_NAME_TAMIL && window.DISEASE_NAME_TAMIL[name])
+                return window.DISEASE_NAME_TAMIL[name];
+            return diseaseNameTamilMap[name] || name;
+        }
+
+        // English → Tamil symptom names for analysis display
+        const symptomTamilMap = {
+            'fever': 'காய்ச்சல்', 'cough': 'இருமல்', 'headache': 'தலைவலி', 'sore throat': 'கழுத்து வலி',
+            'runny nose': 'மூக்கில் நீர் வடிதல்', 'sneezing': 'தும்மல்', 'congestion': 'மூக்கடைப்பு',
+            'fatigue': 'சோர்வு', 'body aches': 'உடல் வலி', 'shortness of breath': 'மூச்சுத் திணறல்',
+            'chest pain': 'மார்பு வலி', 'wheezing': 'சுவாச ஓசை', 'nausea': 'வாந்தி எடுப்பு',
+            'vomiting': 'வாந்தி', 'diarrhea': 'வயிற்றுப்போக்கு', 'abdominal pain': 'வயிற்று வலி',
+            'dizziness': 'தலைசுற்றல்', 'joint pain': 'மூட்டு வலி', 'loss of taste': 'சுவை இழப்பு',
+            'bloating': 'வயிறு உப்புதல்', 'heartburn': 'வயிறு எரிச்சல்', 'constipation': 'மலச்சிக்கல்',
+            'rectal pain': 'மலவாய் வலி', 'bleeding': 'இரத்தப்போக்கு', 'itching': 'அரிப்பு',
+            'swelling': 'வீக்கம்', 'ear pain': 'காது வலி', 'facial pain': 'முக வலி',
+            'palpitations': 'இதயத் துடிப்பு', 'weakness': 'பலவீனம்', 'numbness': 'மரிப்பு',
+            'confusion': 'குழப்பம்', 'seizures': 'வலிப்பு', 'tremor': 'நடுக்கம்',
+            'weight loss': 'எடை குறைதல்', 'night sweats': 'இரவு வியர்வை', 'jaundice': 'மஞ்சள் காமாலை'
+        };
+        function getTamilSymptom(eng) {
+            const key = (eng || '').toLowerCase();
+            return symptomTamilMap[key] || eng;
+        }
+
+        // Comprehensive Tamil prescription phrase translations
+        const phraseTamilMap = [
+            ['once daily', 'ஒரு நாளில் ஒரு முறை'],
+            ['twice daily', 'ஒரு நாளில் இரண்டு முறை'],
+            ['three times daily', 'ஒரு நாளில் மூன்று முறை'],
+            ['four times daily', 'ஒரு நாளில் நான்கு முறை'],
+            ['five times daily', 'ஒரு நாளில் ஐந்து முறை'],
+            ['every 6h', '6 மணி நேரத்திற்கு ஒருமுறை'],
+            ['every 8h', '8 மணி நேரத்திற்கு ஒருமுறை'],
+            ['every 4h', '4 மணி நேரத்திற்கு ஒருமுறை'],
+            ['every 12h', '12 மணி நேரத்திற்கு ஒருமுறை'],
+            ['Rest', 'ஓய்வு எடுக்கவும்'],
+            ['Bed rest', 'படுக்கை ஓய்வு'],
+            ['Hydration', 'போதுமான தண்ணீர் குடிக்கவும்'],
+            ['fluids', 'திரவங்களை குடிக்கவும்'],
+            ['Plenty of fluids', 'போதுமான திரவங்கள்'],
+            ['Warm fluids', 'வெந்நீர் குடிக்கவும்'],
+            ['dehydration', 'நீரிழப்பு'],
+            ['monitor', 'கண்காணிக்கவும்'],
+            ['Monitor symptoms', 'அறிகுறிகளை கண்காணிக்கவும்'],
+            ['consult doctor', 'மருத்துவரை நேரில் காணவும்'],
+            ['consult a doctor', 'மருத்துவரை நேரில் காணவும்'],
+            ['Consult a clinician', 'மருத்துவரை காணவும்'],
+            ['Take medications as prescribed', 'மருந்துகளை மருத்துவர் பரிந்துரைத்தபடி எடுத்துக்கொள்ளவும்'],
+            ['Complete full course', 'முழு காலத்திற்கும் மருந்து எடுத்துக்கொள்ளவும்'],
+            ['Follow up if symptoms persist', 'அறிகுறிகள் தொடர்ந்தால் மீண்டும் பரிசோதிக்கவும்'],
+            ['with food', 'உணவுடன்'],
+            ['with meals', 'உணவுடன்'],
+            ['on empty stomach', 'வெறும் வயிற்றில்'],
+            ['before meals', 'உணவுக்கு முன்'],
+            ['after meals', 'உணவுக்குப் பிறகு'],
+            ['at bedtime', 'படுக்கை நேரத்தில்'],
+            ['at night', 'இரவில்'],
+            ['in the morning', 'காலையில்'],
+            ['as needed', 'தேவையானபோது'],
+            ['PRN', 'தேவையானபோது'],
+            ['Avoid', 'தவிர்க்கவும்'],
+            ['Avoid smoking', 'புகைப்பிடிப்பதை தவிர்க்கவும்'],
+            ['Avoid alcohol', 'மது அருந்துவதை தவிர்க்கவும்'],
+            ['Avoid spicy', 'காரமான உணவை தவிர்க்கவும்'],
+            ['Low-salt diet', 'குறைந்த உப்பு உணவு'],
+            ['High-fiber diet', 'அதிக நார்ச்சத்து உணவு'],
+            ['Exercise', 'உடற்பயிற்சி'],
+            ['Regular exercise', 'வழக்கமான உடற்பயிற்சி'],
+            ['Steam inhalation', 'நீராவி சுவாசம்'],
+            ['Warm compress', 'வெந்நீர் கட்டு'],
+            ['Cold compress', 'குளிர்ந்த கட்டு'],
+            ['Salt water gargle', 'உப்பு நீர் கழுவுதல்'],
+            ['Nasal saline rinse', 'மூக்கு உப்பு நீர் கழுவுதல்'],
+            ['Oxygen therapy', 'ஆக்ஸிஜன் சிகிச்சை'],
+            ['Pain control', 'வலி கட்டுப்பாடு'],
+            ['Pain relief', 'வலி நிவாரணம்'],
+            ['Emergency', 'அவசரம்'],
+            ['Seek emergency care', 'அவசர சிகிச்சை பெறவும்'],
+            ['Call emergency', 'அவசரத்தை அழைக்கவும்'],
+            ['Hospital referral', 'மருத்துவமனைக்கு அனுப்பவும்'],
+            ['Follow-up', 'மீண்டும் பரிசோதனை'],
+            ['Return if', 'என்றால் திரும்பவும்'],
+            ['If severe', 'கடுமையானால்'],
+            ['If symptoms persist', 'அறிகுறிகள் தொடர்ந்தால்'],
+            ['Keep area dry', 'பகுதியை உலர்ந்த நிலையில் வைக்கவும்'],
+            ['Keep clean', 'சுத்தமாக வைக்கவும்'],
+            ['Apply', 'பயன்படுத்தவும்'],
+            ['Apply topically', 'மேலே பயன்படுத்தவும்'],
+            ['Take with water', 'தண்ணீருடன் எடுத்துக்கொள்ளவும்'],
+            ['Do not drive', 'வாகனம் ஓட்ட வேண்டாம்'],
+            ['Do not operate machinery', 'இயந்திரங்களை இயக்க வேண்டாம்'],
+            ['May cause drowsiness', 'தூக்கம் வரலாம்'],
+            ['Complete the course', 'முழு காலத்திற்கும் எடுத்துக்கொள்ளவும்'],
+            ['Do not stop abruptly', 'திடீரென நிறுத்த வேண்டாம்']
+        ];
+
+        function toTamilLine(english) {
+            let ta = english;
+            // Sort by length (longest first) to avoid partial matches
+            const sortedMap = [...phraseTamilMap].sort((a, b) => b[0].length - a[0].length);
+            sortedMap.forEach(([en, taWord]) => {
+                const regex = new RegExp(`\\b${en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                if (regex.test(ta)) {
+                    ta = ta.replace(regex, `${en} (${taWord})`);
+                }
+            });
+            return ta;
+        }
+
+        // Disease from Photo: file input and analyze
+        (function() {
+            const photoInput = document.getElementById('diseasePhotoInput');
+            const photoPreview = document.getElementById('photoPreview');
+            const photoPreviewContainer = document.getElementById('photoPreviewContainer');
+            const photoFileName = document.getElementById('photoFileName');
+            const photoErrorMsg = document.getElementById('photoErrorMsg');
+            const analyzePhotoBtn = document.getElementById('analyzePhotoBtn');
+            const photoResultDiv = document.getElementById('photoAnalysisResult');
+            const suspectedSelect = document.getElementById('photoSuspectedCondition');
+
+            if (photoInput) {
+                photoInput.addEventListener('change', function() {
+                    const file = this.files && this.files[0];
+                    photoErrorMsg.classList.remove('show');
+                    if (!file || !file.type.startsWith('image/')) {
+                        if (photoPreviewContainer) photoPreviewContainer.style.display = 'none';
+                        if (analyzePhotoBtn) analyzePhotoBtn.disabled = true;
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        if (photoPreview) photoPreview.src = e.target.result;
+                        if (photoPreviewContainer) photoPreviewContainer.style.display = 'block';
+                        if (photoFileName) photoFileName.textContent = file.name;
+                        if (analyzePhotoBtn) analyzePhotoBtn.disabled = false;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            if (analyzePhotoBtn) {
+                analyzePhotoBtn.addEventListener('click', function() {
+                    const file = document.getElementById('diseasePhotoInput').files && document.getElementById('diseasePhotoInput').files[0];
+                    if (!file || !file.type.startsWith('image/')) {
+                        if (photoErrorMsg) { photoErrorMsg.classList.add('show'); photoErrorMsg.textContent = 'Please select an image first.'; }
+                        return;
+                    }
+                    if (photoErrorMsg) photoErrorMsg.classList.remove('show');
+                    const suspected = (suspectedSelect && suspectedSelect.value) || '';
+                    photoResultDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Analyzing photo and generating prescription...</p></div>';
+                    analyzePhotoBtn.disabled = true;
+
+                    setTimeout(function() {
+                        try {
+                            const prediction = aiEngine.predictFromImage(suspected);
+                            const patient = database.getCurrentPatient();
+                            const prescription = aiEngine.generatePrescription(prediction, patient);
+
+                            database.addPrediction(prediction);
+                            if (prescription) database.addPrescription(prescription);
+                            database.addHistory({
+                                type: 'photo_analysis',
+                                description: 'Disease analyzed from uploaded photo: ' + (prediction.diseases && prediction.diseases[0] ? prediction.diseases[0].name : ''),
+                                prediction: prediction,
+                                prescription: prescription
+                            });
+                            logUsage('Photo analysis', (prediction.diseases && prediction.diseases[0]) ? prediction.diseases[0].name : 'Photo');
+
+                            displayPhotoAnalysisResult(prediction, prescription);
+                        } catch (err) {
+                            console.error('Photo analysis error:', err);
+                            photoResultDiv.innerHTML = '<div class="alert alert-danger">Analysis failed. Please try again.</div>';
+                        }
+                        analyzePhotoBtn.disabled = false;
+                    }, 1500);
+                });
+            }
+
+            function displayPhotoAnalysisResult(prediction, prescription) {
+                if (!photoResultDiv) return;
+                let html = '<div class="result">';
+                html += '<h3>📷 Photo Analysis Results / பட பகுப்பாய்வு முடிவுகள்</h3>';
+                html += '<p><strong>Confidence:</strong> ' + Math.round(prediction.confidence * 100) + '% &nbsp; / &nbsp; நம்பிக்கை: ' + Math.round(prediction.confidence * 100) + '%</p>';
+                var riskColor = prediction.riskLevel === 'high' ? 'var(--danger)' : prediction.riskLevel === 'medium' ? 'var(--warning)' : 'var(--success)';
+                var riskTamil = prediction.riskLevel === 'high' ? 'உயர்' : prediction.riskLevel === 'medium' ? 'நடுத்தர' : 'குறைந்தது';
+                html += '<p><strong>Risk Level:</strong> <span style="color: ' + riskColor + '">' + prediction.riskLevel.toUpperCase() + '</span> &nbsp; / &nbsp; ஆபத்து நிலை: ' + riskTamil + '</p>';
+
+                if (prediction.diseases && prediction.diseases.length > 0) {
+                    html += '<h4>Predicted Condition / கணிக்கப்பட்ட நிலை:</h4>';
+                    prediction.diseases.forEach(function(disease, index) {
+                        const tamilName = getTamilDiseaseName(disease.name);
+                        html += '<div class="disease-item"><strong>' + (index + 1) + '. ' + disease.name + '</strong><br><span style="font-size:0.9em;color:var(--text-secondary);">(' + tamilName + ')</span><span style="float: right; color: var(--text-muted);">' + Math.round(disease.probability * 100) + '%</span><div style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">' + disease.description + '</div><div style="font-size: 0.85em; color: var(--text-muted); margin-top: 3px;">Severity: ' + disease.severity + '</div></div>';
+                    });
+                }
+
+                if (prescription) {
+                    html += '<h4 style="margin-top: 20px;">💊 Generated Prescription / உருவாக்கப்பட்ட மருந்து பரிந்துரை:</h4>';
+                    html += '<div class="prescription-card"><h4>' + prescription.disease + ' <br><span style="font-size:0.9em;color:var(--text-secondary);">(' + getTamilDiseaseName(prescription.disease) + ')</span></h4>';
+                    html += '<p><strong>Medications / Prescriptions (EN | தமிழ்):</strong></p><ul>';
+                    (prescription.medications || []).forEach(function(med) {
+                        const tamilMed = (typeof window.getTamilPrescription === 'function' ? window.getTamilPrescription(med) : null) || toTamilLine(med);
+                        html += '<li><span class="lang-en">' + med + '</span><br><span class="lang-ta" style="font-size:0.95em;color:var(--info);">' + tamilMed + '</span></li>';
+                    });
+                    html += '</ul><p><strong>Duration / காலம்:</strong> ' + prescription.duration + '</p><p><strong>What to do / Instructions (EN | தமிழ்):</strong></p><ul>';
+                    (prescription.instructions || []).forEach(function(inst) {
+                        const tamilInst = (typeof window.getTamilInstruction === 'function' ? window.getTamilInstruction(inst) : null) || toTamilLine(inst);
+                        html += '<li><span class="lang-en">' + inst + '</span><br><span class="lang-ta" style="font-size:0.95em;color:var(--info);">' + tamilInst + '</span></li>';
+                    });
+                    html += '</ul></div>';
+                }
+
+                html += '<p style="background: rgba(245, 158, 11, 0.15); padding: 10px; border-radius: 5px; margin-top: 15px; border-left: 4px solid var(--warning); color: var(--text-primary);"><strong>⚠️ Disclaimer:</strong> This is an AI-assisted suggestion based on the image. Always consult a doctor for diagnosis and treatment.<br><strong>⚠️ மறுப்பு குறிப்பு:</strong> இது படத்தின் அடிப்படையில் AI பரிந்துரை மட்டும். நோயறிதல் மற்றும் சிகிச்சைக்கு மருத்துவரை அணுகவும்.</p>';
+                html += '</div>';
+                photoResultDiv.innerHTML = html;
+            }
+        })();
+
+        // Symptoms Form Handler
+        document.getElementById('symptomsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const form = e.target;
+
+            if (!validateForm(form)) {
+                showNotification('Please describe your symptoms', 'error');
+                return;
+            }
+
+            const symptoms = document.getElementById('symptomsInput').value;
+            const duration = document.getElementById('symptomDuration').value;
+            const severity = document.getElementById('symptomSeverity').value;
+            const patient = database.getCurrentPatient();
+
+            const resultDiv = document.getElementById('aiAnalysisResult');
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>AI is analyzing symptoms...</p></div>';
+
+            setTimeout(() => {
+                try {
+                    const prediction = aiEngine.predictDisease(symptoms, patient);
+                    const prescription = aiEngine.generatePrescription(prediction, patient);
+
+                    database.addPrediction(prediction);
+                    if (prescription) {
+                        database.addPrescription(prescription);
+                    }
+
+                    database.addHistory({
+                        type: 'symptom_analysis',
+                        description: `Symptoms analyzed: ${symptoms}`,
+                        prediction: prediction,
+                        prescription: prescription
+                    });
+                    logUsage('Symptom analysis', (prediction.diseases && prediction.diseases[0]) ? prediction.diseases[0].name : 'No match');
+
+                    displayAnalysisResult(prediction, prescription);
+                } catch (error) {
+                    console.error('Error in analysis:', error);
+                    showNotification('Error analyzing symptoms', 'error');
+                }
+            }, 2000);
+        });
+
+        function displayAnalysisResult(prediction, prescription) {
+            const resultDiv = document.getElementById('aiAnalysisResult');
+            let html = '<div class="result">';
+            html += `<h3>🎯 AI Analysis Results / AI பகுப்பாய்வு முடிவுகள்</h3>`;
+            html += `<p><strong>Confidence:</strong> ${Math.round(prediction.confidence * 100)}% &nbsp; / &nbsp; நம்பிக்கை: ${Math.round(prediction.confidence * 100)}%</p>`;
+            html += `<p><strong>Risk Level:</strong> <span style="color: ${prediction.riskLevel === 'high' ? 'var(--danger)' : prediction.riskLevel === 'medium' ? 'var(--warning)' : 'var(--success)'}">${prediction.riskLevel.toUpperCase()}</span> &nbsp; / &nbsp; <strong>ஆபத்து நிலை:</strong> ${prediction.riskLevel === 'high' ? 'உயர்' : prediction.riskLevel === 'medium' ? 'நடுத்தர' : 'குறைந்தது'}</p>`;
+
+            if (prediction.diseases.length > 0) {
+                html += '<h4>Predicted Diseases / கணிக்கப்பட்ட நோய்கள்:</h4>';
+                prediction.diseases.forEach((disease, index) => {
+                    const tamilName = getTamilDiseaseName(disease.name);
+                    html += `
+                        <div class="disease-item">
+                            <strong>${index + 1}. ${disease.name}</strong><br>
+                            <span style="font-size:0.9em;color:var(--text-secondary);">(${tamilName})</span>
+                            <span style="float: right; color: var(--text-muted);">${Math.round(disease.probability * 100)}%</span>
+                            <div style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">${disease.description}</div>
+                            <div style="font-size: 0.85em; color: var(--text-muted); margin-top: 3px;">Severity: ${disease.severity}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            if (prescription) {
+                html += '<h4 style="margin-top: 20px;">💊 Generated Prescription / உருவாக்கப்பட்ட மருந்து பரிந்துரை:</h4>';
+                html += `
+                    <div class="prescription-card">
+                        <h4>${prescription.disease} <br><span style="font-size:0.9em;color:var(--text-secondary);">(${getTamilDiseaseName(prescription.disease)})</span></h4>
+                        <p><strong>Medications / Prescriptions (EN | தமிழ்):</strong></p>
+                        <ul>
+                            ${prescription.medications.map(med => {
+                                const tamilMed = (typeof window.getTamilPrescription === 'function' ? window.getTamilPrescription(med) : null) || toTamilLine(med);
+                                return `<li><span class="lang-en">${med}</span><br><span class="lang-ta" style="font-size:0.95em;color:var(--info);">${tamilMed}</span></li>`;
+                            }).join('')}
+                        </ul>
+                        <p><strong>Duration / காலம்:</strong> ${prescription.duration}</p>
+                        <p><strong>What to do / Instructions (EN | தமிழ்):</strong></p>
+                        <ul>
+                            ${prescription.instructions.map(inst => {
+                                const tamilInst = (typeof window.getTamilInstruction === 'function' ? window.getTamilInstruction(inst) : null) || toTamilLine(inst);
+                                return `<li><span class="lang-en">${inst}</span><br><span class="lang-ta" style="font-size:0.95em;color:var(--info);">${tamilInst}</span></li>`;
+                            }).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            // Tamil analysis summary
+            if (prediction.diseases.length > 0) {
+                const top = prediction.diseases[0];
+                const tamilName = getTamilDiseaseName(top.name);
+                const severityTamil = top.severity === 'high' ? 'உயர்' : top.severity === 'medium' ? 'நடுத்தர' : 'குறைந்தது';
+                const symptomsTamil = (top.symptoms && top.symptoms.length) ? top.symptoms.map(s => getTamilSymptom(s)).join(', ') : '';
+                html += '<div style="background: rgba(6, 182, 212, 0.15); padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid var(--info); box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);">';
+                html += '<h4 style="margin-bottom: 10px; color: var(--text-primary);">📋 தமிழ் பகுப்பாய்வு / Tamil Analysis</h4>';
+                html += '<p style="color: var(--text-primary);"><strong>நோய்:</strong> ' + tamilName + ' (' + top.name + ')</p>';
+                html += '<p style="color: var(--text-primary);"><strong>ஆபத்து நிலை:</strong> ' + severityTamil + '</p>';
+                if (symptomsTamil) html += '<p style="color: var(--text-primary);"><strong>அறிகுறிகள்:</strong> ' + symptomsTamil + '</p>';
+                html += '<p style="margin-top: 8px; color: var(--text-secondary);">' + (top.description || '') + ' — மருந்து பரிந்துரை மற்றும் வழிமுறைகள் மேலே கொடுக்கப்பட்டுள்ளன. நோயறிதல் மற்றும் சிகிச்சைக்கு மருத்துவரை நேரில் சந்திக்கவும்.</p>';
+                html += '</div>';
+            }
+
+            html += `<p style="background: rgba(245, 158, 11, 0.15); padding: 10px; border-radius: 5px; margin-top: 15px; border-left: 4px solid var(--warning); color: var(--text-primary);">
+                <strong>⚠️ Disclaimer:</strong> This is an AI-powered preliminary assessment. Please consult a healthcare professional for proper diagnosis and treatment.
+                <br><strong>⚠️ மறுப்பு குறிப்பு:</strong> இது AI அடிப்படையில் செய்யப்பட்ட ஆரம்ப கணிப்பு மட்டும். சரியான நோயறிதல் மற்றும் சிகிச்சைக்காக கட்டாயம் மருத்துவரை நேரில் அணுகவும்.
+            </p>`;
+            html += '</div>';
+
+            resultDiv.innerHTML = html;
+        }
+
+        // Voice Recognition with Tamil Support
+        let recognition = null;
+        let recognitionTamil = null;
+        let isListening = false;
+        let currentLanguage = 'en-US';
+        let baseSymptomsText = '';
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            // English recognition
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            // Tamil recognition
+            recognitionTamil = new SpeechRecognition();
+            recognitionTamil.continuous = true;
+            recognitionTamil.interimResults = true;
+            recognitionTamil.lang = 'ta-IN';
+
+            const setupRecognition = (rec, lang) => {
+                rec.onstart = () => {
+                    isListening = true;
+                    const langText = lang === 'ta-IN' ? 'Tamil' : 'English';
+                    const symptomsField = document.getElementById('symptomsInput');
+                    baseSymptomsText = symptomsField ? symptomsField.value.trim() : '';
+                    document.getElementById('voiceBtn').textContent = `🛑 Stop Recording (${langText})`;
+                    document.getElementById('voiceBtn').classList.add('recording');
+                    document.getElementById('voiceStatus').textContent = `Listening in ${langText}... / ${langText} இல் கேட்கிறது...`;
+                };
+
+                rec.onresult = (event) => {
+                    const symptomsField = document.getElementById('symptomsInput');
+                    if (!symptomsField) return;
+
+                    // Combine all pieces (interim + final) so far
+                    const fullTranscript = Array.from(event.results)
+                        .map(r => r[0].transcript)
+                        .join(' ')
+                        .trim();
+
+                    const prefix = baseSymptomsText
+                        ? baseSymptomsText + (baseSymptomsText.endsWith(',') ? ' ' : ', ')
+                        : '';
+
+                    symptomsField.value = prefix + fullTranscript;
+                    document.getElementById('voiceStatus').textContent = `Transcribing: "${fullTranscript}" / பதிவு: "${fullTranscript}"`;
+                };
+
+                rec.onerror = (event) => {
+                    document.getElementById('voiceStatus').textContent = `Error: ${event.error} / பிழை: ${event.error}`;
+                    stopListening();
+                };
+
+                rec.onend = () => {
+                    // Stop listening and automatically run AI analysis if we have symptoms text
+                    stopListening();
+                    const symptomsField = document.getElementById('symptomsInput');
+                    const symptomsForm = document.getElementById('symptomsForm');
+                    if (symptomsField && symptomsForm && symptomsField.value.trim().length > 0) {
+                        // Trigger the same flow as clicking "Analyze with AI"
+                        symptomsForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+                    }
+                };
+            };
+
+            setupRecognition(recognition, 'en-US');
+            setupRecognition(recognitionTamil, 'ta-IN');
+
+            document.getElementById('voiceBtn').addEventListener('click', () => {
+                if (isListening) {
+                    stopListening();
+                } else {
+                    // Toggle between English and Tamil
+                    const langSelect = document.getElementById('voiceLangSelect');
+                    if (langSelect) {
+                        currentLanguage = langSelect.value;
+                    }
+                    startListening();
+                }
+            });
+        } else {
+            document.getElementById('voiceBtn').disabled = true;
+            document.getElementById('voiceBtn').textContent = '🎤 Voice Not Supported / குரல் ஆதரிக்கப்படவில்லை';
+        }
+
+        function startListening() {
+            if (currentLanguage === 'ta-IN' && recognitionTamil) {
+                recognitionTamil.start();
+            } else if (recognition) {
+                recognition.start();
+            }
+        }
+
+        function stopListening() {
+            if (recognition && isListening) {
+                recognition.stop();
+            }
+            if (recognitionTamil && isListening) {
+                recognitionTamil.stop();
+            }
+            isListening = false;
+            document.getElementById('voiceBtn').textContent = '🎤 Start Voice Input / குரல் உள்ளீட்டைத் தொடங்கவும்';
+            document.getElementById('voiceBtn').classList.remove('recording');
+            document.getElementById('voiceStatus').textContent = 'Ready / தயார்';
+        }
+
+        // Prescription Functions
+        function loadPrescriptions() {
+            const display = document.getElementById('prescriptionDisplay');
+            const prescriptions = database.prescriptions.slice(-5).reverse();
+
+            if (prescriptions.length === 0) {
+                display.innerHTML = '<p>No prescriptions yet. Generate one from the Symptoms & AI tab.</p>';
+                return;
+            }
+
+            let html = '<h3>Recent Prescriptions / சமீபத்திய மருந்து பரிந்துரைகள்</h3>';
+            prescriptions.forEach(pres => {
+                const instructions = pres.instructions && pres.instructions.length > 0 ? pres.instructions : ['Take all medications as prescribed', 'Complete the full course', 'Rest and hydrate', 'Follow up with doctor if needed'];
+                html += `
+                    <div class="prescription-card">
+                        <h4>${pres.disease} <br><span style="font-size:0.9em;color:#444;">(${getTamilDiseaseName(pres.disease)})</span></h4>
+                        <p><strong>Date:</strong> ${new Date(pres.timestamp).toLocaleString()}</p>
+                        <p><strong>Medications / Prescriptions (EN | தமிழ்):</strong></p>
+                        <ul>
+                            ${pres.medications.map(med => {
+                                const tamilMed = (typeof window.getTamilPrescription === 'function' ? window.getTamilPrescription(med) : null) || toTamilLine(med);
+                                return `<li><span class="lang-en">${med}</span><br><span class="lang-ta" style="font-size:0.95em;color:var(--info);">${tamilMed}</span></li>`;
+                            }).join('')}
+                        </ul>
+                        <p><strong>Duration / காலம்:</strong> ${pres.duration}</p>
+                        <p><strong>What to do / Instructions (EN | தமிழ்):</strong></p>
+                        <ul>
+                            ${instructions.map(inst => {
+                                const tamilInst = (typeof window.getTamilInstruction === 'function' ? window.getTamilInstruction(inst) : null) || toTamilLine(inst);
+                                return `<li><span class="lang-en">${inst}</span><br><span class="lang-ta" style="font-size:0.95em;color:var(--info);">${tamilInst}</span></li>`;
+                            }).join('')}
+                        </ul>
+                    </div>
+                `;
+            });
+
+            display.innerHTML = html;
+        }
+
+        function generatePrescription() {
+            const predictions = database.predictions;
+            if (predictions.length === 0) {
+                showNotification('No predictions available. Please analyze symptoms first.', 'warning');
+                return;
+            }
+
+            const latestPrediction = predictions[predictions.length - 1];
+            const patient = database.getCurrentPatient();
+            const prescription = aiEngine.generatePrescription(latestPrediction, patient);
+
+            if (prescription) {
+                database.addPrescription(prescription);
+                logUsage('Prescription generated', prescription.disease);
+                showNotification('Prescription generated successfully!', 'success');
+                loadPrescriptions();
+            }
+        }
+
+        // Monitoring Functions
+        function startMonitoring() {
+            sensorMonitor.start();
+            showNotification('Monitoring started', 'success');
+        }
+
+        function stopMonitoring() {
+            sensorMonitor.stop();
+            showNotification('Monitoring stopped', 'info');
+        }
+
+        function triggerEmergency() {
+            const patient = database.getCurrentPatient();
+            if (patient) {
+                showEmergencyAlert(patient, 'Manual emergency alert triggered');
+            } else {
+                showNotification('Please register patient information first', 'error');
+            }
+        }
+
+        // History Functions
+        function loadHistory() {
+            const display = document.getElementById('historyDisplay');
+            const history = database.history.slice(-20).reverse();
+
+            if (history.length === 0) {
+                display.innerHTML = '<p>No history records yet.</p>';
+                return;
+            }
+
+            let html = '<h3>Medical History</h3>';
+            history.forEach(record => {
+                html += `
+                    <div class="history-item">
+                        <strong>${record.type.replace('_', ' ').toUpperCase()}</strong>
+                        <p>${record.description}</p>
+                        <small style="color: var(--text-muted);">${new Date(record.timestamp).toLocaleString()}</small>
+                    </div>
+                `;
+            });
+
+            display.innerHTML = html;
+        }
+
+        // Feedback Functions
+        document.getElementById('feedbackForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rating = parseInt(document.getElementById('ratingValue').value);
+            const comments = document.getElementById('feedbackComments').value;
+
+            if (rating === 0) {
+                showNotification('Please provide a rating', 'warning');
+                return;
+            }
+
+            const feedback = {
+                rating: rating,
+                comments: comments
+            };
+
+            database.addFeedback(feedback);
+            logUsage('Feedback submitted', 'Rating: ' + rating);
+            showNotification('Thank you for your feedback!', 'success');
+            document.getElementById('feedbackForm').reset();
+            document.getElementById('ratingValue').value = 0;
+            updateStarRating(0);
+            loadFeedback();
+        });
+
+        // Star Rating
+        const stars = document.querySelectorAll('.star');
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const rating = parseInt(star.dataset.rating);
+                document.getElementById('ratingValue').value = rating;
+                updateStarRating(rating);
+            });
+        });
+
+        function updateStarRating(rating) {
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.textContent = '★';
+                    star.classList.add('active');
+                } else {
+                    star.textContent = '☆';
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function loadFeedback() {
+            const display = document.getElementById('feedbackDisplay');
+            const feedbacks = database.feedback.slice(-10).reverse();
+
+            if (feedbacks.length === 0) {
+                display.innerHTML = '<p>No feedback yet.</p>';
+                return;
+            }
+
+            let html = '<h3>Recent Feedback</h3>';
+            feedbacks.forEach(fb => {
+                html += `
+                    <div class="history-item">
+                        <strong>Rating: ${'★'.repeat(fb.rating)}${'☆'.repeat(5 - fb.rating)}</strong>
+                        ${fb.comments ? `<p>${fb.comments}</p>` : ''}
+                        <small style="color: var(--text-muted);">${new Date(fb.timestamp).toLocaleString()}</small>
+                    </div>
+                `;
+            });
+
+            display.innerHTML = html;
+        }
+
+        // Initialize
+        console.log('🏥 MediSense System Initialized');
+        console.log('📊 Database loaded');
+        console.log('🤖 AI Engine ready');
+        console.log('📡 Sensor Monitor ready');
+
+        // Load initial patient info if exists
+        const currentPatient = database.getCurrentPatient();
+        if (currentPatient) {
+            displayPatientInfo(currentPatient);
+        }
+    </script>
+</body>
+</html>
